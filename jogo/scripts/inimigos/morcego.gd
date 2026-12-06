@@ -14,5 +14,4 @@ func _velocidade_desejada(_delta: float) -> Vector2:
 
 func _animar(delta: float) -> void:
 	_tempo_anim += delta * 10.0
-	sprite.scale.y = 0.75 + absf(sin(_tempo_anim * 2.0)) * 0.35  # bater de asas
-	sprite.position.y = -6.0 + sin(_tempo_anim) * 3.0
+	sprite.position.y = -6.0 + sin(_tempo_anim) * 3.0  # sobe e desce enquanto bate as asas

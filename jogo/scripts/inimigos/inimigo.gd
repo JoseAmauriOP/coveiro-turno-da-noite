@@ -22,7 +22,7 @@ var morto: bool = false
 var _empurrao: Vector2 = Vector2.ZERO
 var _tempo_anim: float = 0.0
 
-@onready var sprite: Sprite2D = $Sprite
+@onready var sprite: AnimatedSprite2D = $Sprite
 @onready var hurtbox: HurtBox = $HurtBox
 @onready var hitbox: HitBox = $HitBox
 
@@ -31,7 +31,7 @@ func _ready() -> void:
 	add_to_group("inimigos")
 	vida = vida_max * (Jogo.multiplicador_vida() if escala_vida_com_tempo else 1.0)
 	vida_total = vida
-	sprite.offset.y = -sprite.texture.get_height() / 2.0
+	sprite.offset.y = -altura_sprite() / 2.0
 	_tempo_anim = randf() * TAU
 	hurtbox.recebeu_dano.connect(receber_dano)
 	alvo = get_tree().get_first_node_in_group("jogador")
@@ -58,19 +58,24 @@ func _velocidade_desejada(_delta: float) -> Vector2:
 	return global_position.direction_to(alvo.global_position) * velocidade
 
 
+## A animação de quadros (AnimatedSprite2D) toca sozinha; aqui só um balanço leve.
 func _animar(delta: float) -> void:
 	_tempo_anim += delta * 10.0
-	sprite.rotation = sin(_tempo_anim) * 0.1
+	sprite.rotation = sin(_tempo_anim) * 0.05
+
+
+func altura_sprite() -> float:
+	return sprite.sprite_frames.get_frame_texture(sprite.animation, 0).get_height()
 
 
 func receber_dano(dano: float, origem: HitBox) -> void:
 	if morto:
 		return
 	vida -= dano
-	Jogo.numero_dano(dano, global_position + Vector2(0, -sprite.texture.get_height()))
+	Jogo.numero_dano(dano, global_position + Vector2(0, -altura_sprite()))
 	Jogo.tocar(preload("res://audio/acerto.wav"), -8.0)
 	_empurrao = origem.global_position.direction_to(global_position) * origem.forca_empurrao * peso_empurrao
-	# Flash branco: o shader ficaria mais bonito, mas modulate > 1 resolve.
+	# Flash branco: modulate acima de 1 "estoura" a cor do sprite.
 	sprite.modulate = Color(4, 4, 4)
 	create_tween().tween_property(sprite, "modulate", Color.WHITE, 0.12)
 	if vida <= 0.0:

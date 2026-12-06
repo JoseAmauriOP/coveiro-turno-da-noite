@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://duujk308mtqju"
-path="res://.godot/imported/ceifador.png-6ea8ec9dee4e1fbf4ba66b9931e32555.ctex"
+uid="uid://blpn4f3vjndf5"
+path="res://.godot/imported/zumbi_grande_andar_3.png-6b235eaec0f701029b172edb5e48a627.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arte/ceifador.png"
-dest_files=["res://.godot/imported/ceifador.png-6ea8ec9dee4e1fbf4ba66b9931e32555.ctex"]
+source_file="res://arte/quadros/zumbi_grande_andar_3.png"
+dest_files=["res://.godot/imported/zumbi_grande_andar_3.png-6b235eaec0f701029b172edb5e48a627.ctex"]
 
 [params]
 

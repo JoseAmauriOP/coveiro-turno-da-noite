@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://vaaeiadk747t"
-path="res://.godot/imported/jogador.png-9400a6aa06732e62e391fcd2aad13ca1.ctex"
+uid="uid://celv036rq2c68"
+path="res://.godot/imported/zumbi_grande_andar_1.png-e7cfe2dcbf52b96e755ff135a1aab5c3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arte/jogador.png"
-dest_files=["res://.godot/imported/jogador.png-9400a6aa06732e62e391fcd2aad13ca1.ctex"]
+source_file="res://arte/quadros/zumbi_grande_andar_1.png"
+dest_files=["res://.godot/imported/zumbi_grande_andar_1.png-e7cfe2dcbf52b96e755ff135a1aab5c3.ctex"]
 
 [params]
 

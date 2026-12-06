@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://btyu32te5i2ad"
-path="res://.godot/imported/zumbi.png-478f815b8b1c2e3a6906827d99a67435.ctex"
+uid="uid://dfvqt07fstr7c"
+path="res://.godot/imported/ceifador_flutuar_2.png-27d413c8e5ff01d99f21571b432c0bba.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://arte/zumbi.png"
-dest_files=["res://.godot/imported/zumbi.png-478f815b8b1c2e3a6906827d99a67435.ctex"]
+source_file="res://arte/quadros/ceifador_flutuar_2.png"
+dest_files=["res://.godot/imported/ceifador_flutuar_2.png-27d413c8e5ff01d99f21571b432c0bba.ctex"]
 
 [params]
 

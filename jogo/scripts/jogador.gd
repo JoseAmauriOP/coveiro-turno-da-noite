@@ -27,11 +27,10 @@ var _recarga: float = 0.0
 var _direcao_dash: Vector2 = Vector2.RIGHT
 var _ultima_direcao: Vector2 = Vector2.RIGHT
 var _empurrao: Vector2 = Vector2.ZERO
-var _tempo_anim: float = 0.0
 var _tremor: float = 0.0
 var _morto: bool = false
 
-@onready var sprite: Sprite2D = $Sprite
+@onready var sprite: AnimatedSprite2D = $Sprite
 @onready var hurtbox: HurtBox = $HurtBox
 @onready var camera: Camera2D = $Camera2D
 @onready var forma_ima: CollisionShape2D = $Coletor/Forma
@@ -42,7 +41,7 @@ var _morto: bool = false
 
 func _ready() -> void:
 	vida = vida_max
-	sprite.offset.y = -sprite.texture.get_height() / 2.0
+	sprite.offset.y = -sprite.sprite_frames.get_frame_texture("parado", 0).get_height() / 2.0
 	hurtbox.recebeu_dano.connect(_on_recebeu_dano)
 	$Coletor.area_entered.connect(_on_coletor_area_entered)
 	Jogo.tremer.connect(func(i): _tremor = maxf(_tremor, i))
@@ -78,17 +77,10 @@ func _process(delta: float) -> void:
 	camera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _tremor
 
 
-func _animar(delta: float, direcao: Vector2) -> void:
-	if direcao != Vector2.ZERO:
-		_tempo_anim += delta * 15.0
-		sprite.position.y = -absf(sin(_tempo_anim)) * 2.0
-		sprite.rotation = sin(_tempo_anim) * 0.08
-		sprite.scale = Vector2.ONE
-	else:
-		_tempo_anim += delta * 3.0
-		sprite.position.y = 0.0
-		sprite.rotation = 0.0
-		sprite.scale = Vector2(1.0 - sin(_tempo_anim) * 0.02, 1.0 + sin(_tempo_anim) * 0.03)
+## Troca a animação de quadros: "andar" quando se move, "parado" quando não.
+func _animar(_delta: float, direcao: Vector2) -> void:
+	sprite.play("andar" if direcao != Vector2.ZERO else "parado")
+	sprite.scale = sprite.scale.move_toward(Vector2.ONE, _delta * 4.0)  # volta do "squash" do dash
 
 
 # ------------------------------------------------------------------ dash
@@ -111,7 +103,7 @@ func _dash() -> void:
 ## Fantasma do sprite que some aos poucos (afterimage).
 func _rastro() -> void:
 	var f := Sprite2D.new()
-	f.texture = sprite.texture
+	f.texture = sprite.sprite_frames.get_frame_texture(sprite.animation, sprite.frame)
 	f.offset = sprite.offset
 	f.flip_h = sprite.flip_h
 	f.global_position = sprite.global_position

@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/jogador.gd" id="1"]
-[ext_resource type="Texture2D" path="res://arte/jogador.png" id="2"]
+[ext_resource type="SpriteFrames" path="res://arte/quadros/jogador.tres" id="2"]
 [ext_resource type="Script" path="res://scripts/componentes/hurtbox.gd" id="3"]
 [ext_resource type="Texture2D" path="res://arte/luz_redonda.png" id="4"]
 [ext_resource type="Script" path="res://scripts/armas/arma_sal.gd" id="5"]
@@ -27,8 +27,10 @@ collision_mask = 1
 motion_mode = 1
 script = ExtResource("1")
 
-[node name="Sprite" type="Sprite2D" parent="."]
-texture = ExtResource("2")
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2")
+animation = &"parado"
+autoplay = "parado"
 
 [node name="Colisao" type="CollisionShape2D" parent="."]
 position = Vector2(0, -5)

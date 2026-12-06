@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/inimigos/inimigo.gd" id="1"]
-[ext_resource type="Texture2D" path="res://arte/zumbi.png" id="2"]
+[ext_resource type="SpriteFrames" path="res://arte/quadros/zumbi.tres" id="2"]
 [ext_resource type="Script" path="res://scripts/componentes/hurtbox.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/componentes/hitbox.gd" id="4"]
 
@@ -24,8 +24,10 @@ peso_empurrao = 1.0
 cor_sangue = Color(0.45, 0.6, 0.3, 1)
 escala_vida_com_tempo = true
 
-[node name="Sprite" type="Sprite2D" parent="."]
-texture = ExtResource("2")
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2")
+animation = &"andar"
+autoplay = "andar"
 
 [node name="Colisao" type="CollisionShape2D" parent="."]
 position = Vector2(0, -5)

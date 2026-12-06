@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/inimigos/ceifador.gd" id="1"]
-[ext_resource type="Texture2D" path="res://arte/ceifador.png" id="2"]
+[ext_resource type="SpriteFrames" path="res://arte/quadros/ceifador.tres" id="2"]
 [ext_resource type="Script" path="res://scripts/componentes/hurtbox.gd" id="3"]
 [ext_resource type="Script" path="res://scripts/componentes/hitbox.gd" id="4"]
 [ext_resource type="PackedScene" path="res://cenas/inimigos/foice.tscn" id="5"]
@@ -28,8 +28,10 @@ escala_vida_com_tempo = false
 cena_foice = ExtResource("5")
 cena_lacaio = ExtResource("6")
 
-[node name="Sprite" type="Sprite2D" parent="."]
-texture = ExtResource("2")
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+sprite_frames = ExtResource("2")
+animation = &"flutuar"
+autoplay = "flutuar"
 
 [node name="Colisao" type="CollisionShape2D" parent="."]
 position = Vector2(0, -12)

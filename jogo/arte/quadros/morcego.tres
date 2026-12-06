@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://arte/quadros/morcego_voar_0.png" id="1_csets"]
+[ext_resource type="Texture2D" path="res://arte/quadros/morcego_voar_1.png" id="2_t5mam"]
+[ext_resource type="Texture2D" path="res://arte/quadros/morcego_voar_2.png" id="3_pv2cj"]
+[ext_resource type="Texture2D" path="res://arte/quadros/morcego_voar_3.png" id="4_fakwh"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_csets")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_t5mam")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_pv2cj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_fakwh")
+}],
+"loop": 1,
+"name": &"voar",
+"speed": 12.0
+}]

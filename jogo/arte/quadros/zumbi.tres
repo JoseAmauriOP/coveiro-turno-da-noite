@@ -1,0 +1,26 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://arte/quadros/zumbi_andar_0.png" id="1_8jmp4"]
+[ext_resource type="Texture2D" path="res://arte/quadros/zumbi_andar_1.png" id="2_wb11j"]
+[ext_resource type="Texture2D" path="res://arte/quadros/zumbi_andar_2.png" id="3_wt44k"]
+[ext_resource type="Texture2D" path="res://arte/quadros/zumbi_andar_3.png" id="4_4krnf"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8jmp4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_wb11j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_wt44k")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_4krnf")
+}],
+"loop": 1,
+"name": &"andar",
+"speed": 6.0
+}]

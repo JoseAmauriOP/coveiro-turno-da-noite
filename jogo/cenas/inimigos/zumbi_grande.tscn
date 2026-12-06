@@ -1,0 +1,53 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/inimigos/inimigo.gd" id="1"]
+[ext_resource type="Texture2D" path="res://arte/zumbi_grande.png" id="2"]
+[ext_resource type="Script" path="res://scripts/componentes/hurtbox.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/componentes/hitbox.gd" id="4"]
+
+[sub_resource type="CircleShape2D" id="pes"]
+radius = 10
+
+[sub_resource type="RectangleShape2D" id="corpo"]
+size = Vector2(26, 38)
+
+[node name="ZumbiGrande" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1")
+vida_max = 70.0
+velocidade = 30.0
+xp = 10
+chance_coracao = 1.0
+peso_empurrao = 0.2
+cor_sangue = Color(0.45, 0.6, 0.3, 1)
+escala_vida_com_tempo = true
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+
+[node name="Colisao" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10)
+shape = SubResource("pes")
+
+[node name="HurtBox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+script = ExtResource("3")
+
+[node name="Forma" type="CollisionShape2D" parent="HurtBox"]
+position = Vector2(0, -19)
+shape = SubResource("corpo")
+
+[node name="HitBox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+monitoring = false
+script = ExtResource("4")
+forca_empurrao = 200.0
+
+[node name="Forma" type="CollisionShape2D" parent="HitBox"]
+position = Vector2(0, -19)
+shape = SubResource("corpo")

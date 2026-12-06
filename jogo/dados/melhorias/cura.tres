@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Melhoria" format=3]
+
+[ext_resource type="Script" path="res://scripts/melhoria.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "cura"
+nome = "Café Forte"
+descricao = "Recupera 2 corações."
+nivel_max = 99
+peso = 1
+cor = Color(1, 0.45, 0.45, 1)

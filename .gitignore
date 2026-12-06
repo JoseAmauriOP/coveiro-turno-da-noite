@@ -1,0 +1,6 @@
+# Cache do Godot (é recriado ao abrir o projeto)
+.godot/
+jogo/.godot/
+# Exportações (a versão web vai para o itch.io)
+exportar/
+*.tmp

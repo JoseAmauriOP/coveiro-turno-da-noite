@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/armas/poca.gd" id="1"]
+[ext_resource type="Texture2D" path="res://arte/poca.png" id="2"]
+
+[sub_resource type="CanvasItemMaterial" id="brilho"]
+light_mode = 1
+
+[sub_resource type="CircleShape2D" id="forma"]
+radius = 22.0
+
+[node name="Poca" type="Area2D"]
+z_index = -1
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1")
+dano = 2.0
+forca_empurrao = 20.0
+intervalo_mesmo_alvo = 0.4
+
+[node name="Sprite" type="Sprite2D" parent="."]
+material = SubResource("brilho")
+texture = ExtResource("2")
+
+[node name="Forma" type="CollisionShape2D" parent="."]
+scale = Vector2(1, 0.7)
+shape = SubResource("forma")

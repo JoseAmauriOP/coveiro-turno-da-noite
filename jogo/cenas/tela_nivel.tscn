@@ -1,0 +1,195 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/tela_nivel.gd" id="1"]
+[ext_resource type="Resource" path="res://dados/melhorias/sal_dano.tres" id="m0"]
+[ext_resource type="Resource" path="res://dados/melhorias/sal_cadencia.tres" id="m1"]
+[ext_resource type="Resource" path="res://dados/melhorias/sal_projeteis.tres" id="m2"]
+[ext_resource type="Resource" path="res://dados/melhorias/sal_perfura.tres" id="m3"]
+[ext_resource type="Resource" path="res://dados/melhorias/velas.tres" id="m4"]
+[ext_resource type="Resource" path="res://dados/melhorias/agua_benta.tres" id="m5"]
+[ext_resource type="Resource" path="res://dados/melhorias/velocidade.tres" id="m6"]
+[ext_resource type="Resource" path="res://dados/melhorias/vida.tres" id="m7"]
+[ext_resource type="Resource" path="res://dados/melhorias/ima.tres" id="m8"]
+[ext_resource type="Resource" path="res://dados/melhorias/dash.tres" id="m9"]
+[ext_resource type="Resource" path="res://dados/melhorias/cura.tres" id="m10"]
+
+[node name="TelaNivel" type="CanvasLayer"]
+process_mode = 3
+layer = 5
+script = ExtResource("1")
+melhorias = Array[Resource]([ExtResource("m0"), ExtResource("m1"), ExtResource("m2"), ExtResource("m3"), ExtResource("m4"), ExtResource("m5"), ExtResource("m6"), ExtResource("m7"), ExtResource("m8"), ExtResource("m9")])
+melhoria_reserva = ExtResource("m10")
+
+[node name="Fundo" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.01, 0.06, 0.8)
+
+[node name="Caixa" type="VBoxContainer" parent="Fundo"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -100.0
+offset_right = 240.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="Titulo" type="Label" parent="Fundo/Caixa"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 22
+text = "SUBIU DE NÍVEL!"
+horizontal_alignment = 1
+
+[node name="Cartas" type="HBoxContainer" parent="Fundo/Caixa"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="Carta0" type="Button" parent="Fundo/Caixa/Cartas"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+
+[node name="Margem" type="MarginContainer" parent="Fundo/Caixa/Cartas/Carta0"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Textos" type="VBoxContainer" parent="Fundo/Caixa/Cartas/Carta0/Margem"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Nome" type="Label" parent="Fundo/Caixa/Cartas/Carta0/Margem/Textos"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="Nivel" type="Label" parent="Fundo/Caixa/Cartas/Carta0/Margem/Textos"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.7, 1)
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+
+[node name="Descricao" type="Label" parent="Fundo/Caixa/Cartas/Carta0/Margem/Textos"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Tecla" type="Label" parent="Fundo/Caixa/Cartas/Carta0/Margem/Textos"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.5, 0.6, 1)
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+
+[node name="Carta1" type="Button" parent="Fundo/Caixa/Cartas"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+
+[node name="Margem" type="MarginContainer" parent="Fundo/Caixa/Cartas/Carta1"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Textos" type="VBoxContainer" parent="Fundo/Caixa/Cartas/Carta1/Margem"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Nome" type="Label" parent="Fundo/Caixa/Cartas/Carta1/Margem/Textos"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="Nivel" type="Label" parent="Fundo/Caixa/Cartas/Carta1/Margem/Textos"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.7, 1)
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+
+[node name="Descricao" type="Label" parent="Fundo/Caixa/Cartas/Carta1/Margem/Textos"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Tecla" type="Label" parent="Fundo/Caixa/Cartas/Carta1/Margem/Textos"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.5, 0.6, 1)
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+
+[node name="Carta2" type="Button" parent="Fundo/Caixa/Cartas"]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+
+[node name="Margem" type="MarginContainer" parent="Fundo/Caixa/Cartas/Carta2"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Textos" type="VBoxContainer" parent="Fundo/Caixa/Cartas/Carta2/Margem"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 4
+
+[node name="Nome" type="Label" parent="Fundo/Caixa/Cartas/Carta2/Margem/Textos"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="Nivel" type="Label" parent="Fundo/Caixa/Cartas/Carta2/Margem/Textos"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.6, 0.7, 1)
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+
+[node name="Descricao" type="Label" parent="Fundo/Caixa/Cartas/Carta2/Margem/Textos"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 11
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Tecla" type="Label" parent="Fundo/Caixa/Cartas/Carta2/Margem/Textos"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.5, 0.6, 1)
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1

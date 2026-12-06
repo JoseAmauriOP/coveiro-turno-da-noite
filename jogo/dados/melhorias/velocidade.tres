@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Melhoria" format=3]
+
+[ext_resource type="Script" path="res://scripts/melhoria.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "velocidade"
+nome = "Botas Velhas"
+descricao = "+10% de velocidade."
+nivel_max = 3
+peso = 8
+cor = Color(0.7, 1, 0.6, 1)

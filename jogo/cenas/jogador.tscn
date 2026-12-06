@@ -1,0 +1,82 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/jogador.gd" id="1"]
+[ext_resource type="Texture2D" path="res://arte/jogador.png" id="2"]
+[ext_resource type="Script" path="res://scripts/componentes/hurtbox.gd" id="3"]
+[ext_resource type="Texture2D" path="res://arte/luz_redonda.png" id="4"]
+[ext_resource type="Script" path="res://scripts/armas/arma_sal.gd" id="5"]
+[ext_resource type="PackedScene" path="res://cenas/armas/sal.tscn" id="6"]
+[ext_resource type="Script" path="res://scripts/armas/arma_velas.gd" id="7"]
+[ext_resource type="PackedScene" path="res://cenas/armas/vela.tscn" id="8"]
+[ext_resource type="Script" path="res://scripts/armas/arma_agua_benta.gd" id="9"]
+[ext_resource type="PackedScene" path="res://cenas/armas/poca.tscn" id="10"]
+[ext_resource type="Texture2D" path="res://arte/frasco.png" id="11"]
+
+[sub_resource type="CircleShape2D" id="pes"]
+radius = 5.0
+
+[sub_resource type="RectangleShape2D" id="corpo"]
+size = Vector2(10, 18)
+
+[sub_resource type="CircleShape2D" id="ima"]
+radius = 48.0
+
+[node name="Jogador" type="CharacterBody2D" groups=["jogador"]]
+collision_layer = 2
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2")
+
+[node name="Colisao" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5)
+shape = SubResource("pes")
+
+[node name="HurtBox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 16
+monitorable = false
+script = ExtResource("3")
+tempo_invencivel = 0.9
+
+[node name="Forma" type="CollisionShape2D" parent="HurtBox"]
+position = Vector2(0, -11)
+shape = SubResource("corpo")
+
+[node name="Coletor" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 32
+monitorable = false
+
+[node name="Forma" type="CollisionShape2D" parent="Coletor"]
+shape = SubResource("ima")
+
+[node name="Armas" type="Node2D" parent="."]
+position = Vector2(0, -12)
+
+[node name="Sal" type="Node2D" parent="Armas"]
+script = ExtResource("5")
+cena_projetil = ExtResource("6")
+
+[node name="Velas" type="Node2D" parent="Armas"]
+script = ExtResource("7")
+cena_vela = ExtResource("8")
+
+[node name="AguaBenta" type="Node2D" parent="Armas"]
+script = ExtResource("9")
+cena_poca = ExtResource("10")
+frasco = ExtResource("11")
+
+[node name="Luz" type="PointLight2D" parent="."]
+position = Vector2(0, -12)
+color = Color(1, 0.9, 0.75, 1)
+energy = 0.9
+texture = ExtResource("4")
+texture_scale = 4.5
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -12)
+position_smoothing_enabled = true
+position_smoothing_speed = 8.0

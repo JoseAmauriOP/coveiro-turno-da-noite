@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="Melhoria" format=3]
+
+[ext_resource type="Script" path="res://scripts/melhoria.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "velas"
+nome = "Velas Benzidas"
+descricao = "Velas giram em volta de você queimando quem encosta. Cada nível: +1 vela e mais dano."
+nivel_max = 4
+peso = 8
+cor = Color(1, 0.7, 0.3, 1)

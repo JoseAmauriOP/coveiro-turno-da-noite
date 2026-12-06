@@ -5,7 +5,6 @@ extends Node
 
 @export var zumbi: PackedScene
 @export var morcego: PackedScene
-@export var esqueleto: PackedScene
 @export var zumbi_grande: PackedScene
 @export var ceifador: PackedScene
 @export var marcador: Texture2D
@@ -52,7 +51,6 @@ func _physics_process(delta: float) -> void:
 func _sortear(t: float) -> PackedScene:
 	var tabela := [[zumbi, 10.0]]
 	if t > 30.0: tabela.append([morcego, minf(2.0 + t / 20.0, 8.0)])
-	if t > 75.0: tabela.append([esqueleto, minf(1.0 + t / 60.0, 4.0)])
 	var total := 0.0
 	for linha in tabela: total += linha[1]
 	var r := randf() * total

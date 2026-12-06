@@ -1,6 +1,6 @@
 class_name Projetil
 extends HitBox
-## Projétil reto. Serve pro jogador (sal) e pros inimigos (osso, foice):
+## Projétil reto. Serve pro jogador (sal) e pros inimigos (foice):
 ## o que muda são as camadas de colisão na cena.
 
 @export var velocidade: float = 300.0

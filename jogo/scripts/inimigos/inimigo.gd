@@ -1,7 +1,7 @@
 class_name Inimigo
 extends CharacterBody2D
 ## Base de todos os inimigos. Comportamento padrão: andar até o jogador.
-## Filhos (morcego, esqueleto, ceifador) sobrescrevem _velocidade_desejada().
+## Filhos (morcego, ceifador) sobrescrevem _velocidade_desejada().
 
 @export var vida_max: float = 6.0
 @export var velocidade: float = 40.0

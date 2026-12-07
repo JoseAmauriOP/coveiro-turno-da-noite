@@ -260,11 +260,19 @@ custom_minimum_size = Vector2(18, 0)
 theme_override_styles/normal = SubResource("tecla")
 horizontal_alignment = 1
 
+[node name="Tecla3" type="Label" parent="Caixa/Cartoes/Dash/Conteudo/Teclas"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "MOUSE DIREITO"
+custom_minimum_size = Vector2(18, 0)
+theme_override_styles/normal = SubResource("tecla")
+horizontal_alignment = 1
+
 [node name="Descricao" type="Label" parent="Caixa/Cartoes/Dash/Conteudo"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 9
 theme_override_colors/font_color = Color(0.85, 0.83, 0.9, 1)
-text = "Fica invencível por um instante. Ou botão direito."
+text = "Fica invencível por um instante."
 
 [node name="Melhorias" type="PanelContainer" parent="Caixa/Cartoes"]
 layout_mode = 2

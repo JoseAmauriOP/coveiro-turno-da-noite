@@ -408,7 +408,7 @@ text = "SUA MISSÃO"
 [node name="Texto" type="Label" parent="Caixa/Missao/Conteudo"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 9
-text = "Você é o coveiro e os mortos estão levantando. Suas armas atacam sozinhas o inimigo mais próximo. Movimente-se, desvie e colete gemas para evoluir."
+text = "Francisco e Maria são os coveiros do turno da noite, e os mortos estão levantando. As armas atacam sozinhas o inimigo mais próximo. Movimente-se, desvie e colete gemas para evoluir."
 autowrap_mode = 3
 
 [node name="Linha" type="HSeparator" parent="Caixa/Missao/Conteudo"]

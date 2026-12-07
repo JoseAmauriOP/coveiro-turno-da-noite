@@ -69,5 +69,6 @@ func _criar_texto(texto: String, tamanho_fonte: int) -> Label:
 ## Guarda a escolha no autoload (o jogador lê quando nasce) e começa a partida.
 func _escolher(personagem: Personagem) -> void:
 	Jogo.personagem = personagem
+	Jogo.salvar_configuracoes()  # lembra a escolha na próxima vez
 	Jogo.tocar(load("res://audio/escolha.wav"))
 	get_tree().change_scene_to_file(CENA_JOGO)

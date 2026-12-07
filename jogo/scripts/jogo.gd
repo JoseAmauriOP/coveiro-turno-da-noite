@@ -62,6 +62,11 @@ func carregar_configuracoes() -> void:
 			volumes[canal] = cfg.get_value("audio", canal, volumes[canal])
 		tela_cheia = cfg.get_value("video", "tela_cheia", tela_cheia)
 		duracao = cfg.get_value("jogo", "duracao", duracao)
+		# Procura o personagem pelo id salvo; se não achar, fica o padrão.
+		var id_salvo: String = cfg.get_value("jogo", "personagem", "francisco")
+		for p in PERSONAGENS:
+			if p.id == id_salvo:
+				personagem = p
 	aplicar_configuracoes()
 
 
@@ -72,6 +77,7 @@ func salvar_configuracoes() -> void:
 		cfg.set_value("audio", canal, volumes[canal])
 	cfg.set_value("video", "tela_cheia", tela_cheia)
 	cfg.set_value("jogo", "duracao", duracao)
+	cfg.set_value("jogo", "personagem", personagem.id)
 	cfg.save(ARQUIVO_CONFIG)
 
 

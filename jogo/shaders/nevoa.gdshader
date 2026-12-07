@@ -9,7 +9,10 @@ uniform float vinheta : hint_range(0.0, 2.0) = 0.9;      // força das bordas es
 
 // Número "sorteado" a partir de uma posição: a mesma posição dá sempre o mesmo número.
 float sorteio(vec2 p) {
-	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+	// Sem sin(): no navegador ele perde precisão e a névoa fica "quadriculada".
+	vec3 q = fract(vec3(p.xyx) * 0.1031);
+	q += dot(q, q.yzx + 33.33);
+	return fract((q.x + q.y) * q.z);
 }
 
 // Ruído de valor: sorteia os 4 cantos de um quadrado e mistura suavemente entre eles.

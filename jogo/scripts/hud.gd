@@ -30,7 +30,7 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	var restante := maxf(Jogo.DURACAO_ATE_CHEFE - Jogo.tempo, 0.0)
+	var restante := maxf(Jogo.duracao - Jogo.tempo, 0.0)
 	label_tempo.text = "%02d:%02d" % [int(restante) / 60, int(restante) % 60] if restante > 0 else "CHEFE!"
 	label_abates.text = "☠ %d" % Jogo.abates
 	if _chefe and is_instance_valid(_chefe):

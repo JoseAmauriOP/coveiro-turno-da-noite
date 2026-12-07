@@ -33,7 +33,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var t := Jogo.tempo
+	var t := Jogo.tempo_jogo()
 	for momento in _eventos.keys():
 		if t >= momento:
 			_evento(_eventos[momento])

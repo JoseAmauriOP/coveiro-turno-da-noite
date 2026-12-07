@@ -7,13 +7,14 @@ signal tremer(intensidade: float)
 signal chefe_apareceu(chefe: Node2D)
 signal mensagem(texto: String)
 
-const DURACAO_ATE_CHEFE := 300.0
+const DURACAO_BASE := 300.0  # roteiro das ondas: 5 minutos
 const ARQUIVO_RECORDE := "user://recorde.cfg"
 const ARQUIVO_CONFIG := "user://configuracoes.cfg"
 const CANAIS := ["Master", "Musica", "SFX"]
 
 var volumes: Dictionary = {"Master": 0.8, "Musica": 0.7, "SFX": 0.8}  # de 0.0 a 1.0
 var tela_cheia: bool = false
+var duracao: float = 300.0  # duração escolhida: 180 ou 300 segundos
 
 var tempo: float = 0.0
 var abates: int = 0
@@ -55,6 +56,7 @@ func carregar_configuracoes() -> void:
 		for canal in CANAIS:
 			volumes[canal] = cfg.get_value("audio", canal, volumes[canal])
 		tela_cheia = cfg.get_value("video", "tela_cheia", tela_cheia)
+		duracao = cfg.get_value("jogo", "duracao", duracao)
 	aplicar_configuracoes()
 
 
@@ -64,6 +66,7 @@ func salvar_configuracoes() -> void:
 	for canal in CANAIS:
 		cfg.set_value("audio", canal, volumes[canal])
 	cfg.set_value("video", "tela_cheia", tela_cheia)
+	cfg.set_value("jogo", "duracao", duracao)
 	cfg.save(ARQUIVO_CONFIG)
 
 
@@ -92,9 +95,15 @@ func nova_partida() -> void:
 	get_tree().paused = false
 
 
+## "Relógio do diretor": na partida curta ele corre mais rápido, então
+## os mesmos eventos de 5 minutos cabem em 3.
+func tempo_jogo() -> float:
+	return tempo * DURACAO_BASE / duracao
+
+
 ## Vida dos inimigos cresce em degraus a cada minuto (curva de dificuldade).
 func multiplicador_vida() -> float:
-	return 1.0 + floorf(tempo / 60.0) * 0.6
+	return 1.0 + floorf(tempo_jogo() / 60.0) * 0.6
 
 
 func terminar(vitoria: bool) -> void:

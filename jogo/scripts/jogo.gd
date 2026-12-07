@@ -120,6 +120,9 @@ func terminar(vitoria: bool) -> void:
 	tocar(load("res://audio/vitoria.wav" if vitoria else "res://audio/derrota.wav"), 0.0, 0.0)
 	await get_tree().create_timer(2.0, true, false, true).timeout
 	Engine.time_scale = 1.0
+	# Se a tela de nível (ou a pausa) abriu nesses 2 segundos, o jogo ficaria
+	# pausado e os botões da tela de fim não responderiam.
+	get_tree().paused = false
 	get_tree().change_scene_to_file("res://cenas/telas/vitoria.tscn" if vitoria else "res://cenas/telas/derrota.tscn")
 
 

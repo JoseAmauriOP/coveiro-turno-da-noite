@@ -16,5 +16,5 @@ func _ready() -> void:
 		texto += "\n\nRecorde: %d abates" % Jogo.recorde_abates
 	$Caixa/Texto.text = texto
 	$Caixa/Botoes/Novamente.pressed.connect(func(): get_tree().change_scene_to_file("res://cenas/arena.tscn"))
-	$Caixa/Botoes/Menu.pressed.connect(func(): get_tree().change_scene_to_file("res://cenas/menu.tscn"))
+	$Caixa/Botoes/Menu.pressed.connect(func(): get_tree().change_scene_to_file("res://cenas/telas/inicial.tscn"))
 	$Caixa/Botoes/Novamente.grab_focus()

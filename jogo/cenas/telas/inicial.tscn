@@ -1,9 +1,57 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/menu.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/telas/inicial.gd" id="1"]
 [ext_resource type="Texture2D" path="res://arte/capa.png" id="2"]
 
-[node name="Menu" type="Control"]
+[sub_resource type="Animation" id="reset"]
+resource_name = "RESET"
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath("Titulo:scale")
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Subtitulo:modulate")
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="titulo"]
+resource_name = "titulo"
+length = 2.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/path = NodePath("Titulo:scale")
+tracks/0/interp = 2
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.2, 2.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1.05, 1.05), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Subtitulo:modulate")
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 1.6, 1.7, 1.8),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0.35), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0.35), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="biblioteca"]
+_data = {
+&"RESET": SubResource("reset"),
+&"titulo": SubResource("titulo")
+}
+
+[node name="TelaInicial" type="Control"]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,6 +70,15 @@ grow_vertical = 2
 texture = ExtResource("2")
 expand_mode = 1
 stretch_mode = 6
+
+[node name="Escurecer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.02, 0.07, 0.35)
 
 [node name="Titulo" type="Label" parent="."]
 layout_mode = 1
@@ -57,9 +114,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -65.0
-offset_top = -125.0
-offset_right = 65.0
+offset_left = -70.0
+offset_top = -90.0
+offset_right = 70.0
 offset_bottom = -30.0
 grow_horizontal = 2
 grow_vertical = 0
@@ -68,10 +125,6 @@ theme_override_constants/separation = 6
 [node name="Jogar" type="Button" parent="Botoes"]
 layout_mode = 2
 text = "Jogar"
-
-[node name="Controles" type="Button" parent="Botoes"]
-layout_mode = 2
-text = "Controles"
 
 [node name="Sair" type="Button" parent="Botoes"]
 layout_mode = 2
@@ -93,44 +146,6 @@ grow_vertical = 0
 theme_override_font_sizes/font_size = 10
 horizontal_alignment = 2
 
-[node name="Controles" type="ColorRect" parent="."]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.02, 0.02, 0.06, 0.94)
-
-[node name="Caixa" type="VBoxContainer" parent="Controles"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -200.0
-offset_top = -110.0
-offset_right = 200.0
-offset_bottom = 110.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/separation = 10
-
-[node name="Texto" type="Label" parent="Controles/Caixa"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 13
-text = "WASD / setas — andar
-ESPAÇO / Shift / botão direito — dash (você fica invencível)
-1, 2, 3 — escolher melhoria
-ESC / P — pausar
-
-Suas armas atiram sozinhas no inimigo mais perto.
-Pegue as gemas que caem para subir de nível.
-Aguente 5 minutos e derrote o Ceifador."
-autowrap_mode = 3
-
-[node name="Voltar" type="Button" parent="Controles/Caixa"]
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Voltar"
+[node name="Animacao" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("biblioteca")
+autoplay = "titulo"

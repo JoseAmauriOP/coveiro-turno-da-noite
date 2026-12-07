@@ -26,7 +26,7 @@ func _ready() -> void:
 	$Pausa/Caixa/Continuar.pressed.connect(_alternar_pausa)
 	$Pausa/Caixa/Menu.pressed.connect(func():
 		get_tree().paused = false
-		get_tree().change_scene_to_file("res://cenas/menu.tscn"))
+		get_tree().change_scene_to_file("res://cenas/telas/inicial.tscn"))
 
 
 func _process(_delta: float) -> void:

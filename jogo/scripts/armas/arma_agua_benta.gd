@@ -38,6 +38,7 @@ func _arremessar(destino: Vector2) -> void:
 	f.global_position = origem
 	f.z_index = 10
 	get_tree().current_scene.add_child(f)
+	Jogo.tocar(preload("res://audio/arremesso.wav"), -8.0)  # som do frasco saindo da mão
 	# Arco: anda até o destino enquanto sobe e desce.
 	var tw := f.create_tween().set_parallel()
 	tw.tween_property(f, "global_position:x", destino.x, 0.5)

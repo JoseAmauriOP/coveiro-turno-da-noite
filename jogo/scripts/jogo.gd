@@ -111,7 +111,7 @@ func terminar(vitoria: bool) -> void:
 	tocar(load("res://audio/vitoria.wav" if vitoria else "res://audio/derrota.wav"), 0.0, 0.0)
 	await get_tree().create_timer(2.0, true, false, true).timeout
 	Engine.time_scale = 1.0
-	get_tree().change_scene_to_file("res://cenas/fim.tscn")
+	get_tree().change_scene_to_file("res://cenas/telas/vitoria.tscn" if vitoria else "res://cenas/telas/derrota.tscn")
 
 
 func inimigo_mais_proximo(de: Vector2, alcance: float) -> Node2D:

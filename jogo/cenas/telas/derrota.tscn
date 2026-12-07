@@ -1,0 +1,169 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/telas/fim.gd" id="1"]
+[ext_resource type="Texture2D" path="res://arte/capa.png" id="2"]
+
+[sub_resource type="StyleBoxFlat" id="painel"]
+content_margin_left = 0
+content_margin_top = 0
+content_margin_right = 0
+content_margin_bottom = 0
+bg_color = Color(0.07, 0.06, 0.11, 0.94)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="cartao"]
+content_margin_left = 8
+content_margin_top = 5
+content_margin_right = 8
+content_margin_bottom = 5
+bg_color = Color(0.15, 0.13, 0.21, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="tecla"]
+content_margin_left = 4
+content_margin_top = 1
+content_margin_right = 4
+content_margin_bottom = 1
+bg_color = Color(0.27, 0.23, 0.35, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="botao"]
+content_margin_left = 18
+content_margin_top = 4
+content_margin_right = 18
+content_margin_bottom = 4
+bg_color = Color(1, 0.82, 0.4, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="botao_claro"]
+content_margin_left = 18
+content_margin_top = 4
+content_margin_right = 18
+content_margin_bottom = 4
+bg_color = Color(1, 0.9, 0.62, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Derrota" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Fundo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Escurecer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.01, 0.02, 0.8)
+
+[node name="Painel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -125.0
+offset_right = 250.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("painel")
+
+[node name="Caixa" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -110.0
+offset_right = 240.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="Titulo" type="Label" parent="Caixa"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+theme_override_colors/font_color = Color(0.9, 0.25, 0.25, 1)
+text = "VOCÊ FOI ENTERRADO"
+horizontal_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="Caixa"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Os mortos venceram desta vez."
+horizontal_alignment = 1
+
+[node name="Texto" type="Label" parent="Caixa"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Tempo: 00:00"
+horizontal_alignment = 1
+
+[node name="Botoes" type="HBoxContainer" parent="Caixa"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="Novamente" type="Button" parent="Caixa/Botoes"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1, 0.07, 0.12, 1)
+theme_override_colors/font_hover_color = Color(0.1, 0.07, 0.12, 1)
+theme_override_colors/font_focus_color = Color(0.1, 0.07, 0.12, 1)
+theme_override_colors/font_pressed_color = Color(0.1, 0.07, 0.12, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("botao")
+theme_override_styles/hover = SubResource("botao_claro")
+theme_override_styles/pressed = SubResource("botao")
+theme_override_styles/focus = SubResource("botao_claro")
+text = "Jogar de novo"
+
+[node name="Inicio" type="Button" parent="Caixa/Botoes"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1, 0.07, 0.12, 1)
+theme_override_colors/font_hover_color = Color(0.1, 0.07, 0.12, 1)
+theme_override_colors/font_focus_color = Color(0.1, 0.07, 0.12, 1)
+theme_override_colors/font_pressed_color = Color(0.1, 0.07, 0.12, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("botao")
+theme_override_styles/hover = SubResource("botao_claro")
+theme_override_styles/pressed = SubResource("botao")
+theme_override_styles/focus = SubResource("botao_claro")
+text = "Tela inicial"

@@ -13,6 +13,7 @@ extends Node
 
 ## Eventos programados: segundo -> ação.
 var _eventos := {
+	15.0: "primeiro_cerco", 20.0: "primeiros_morcegos",
 	45.0: "horda_zumbi", 90.0: "elite", 120.0: "horda_morcego",
 	165.0: "elite", 200.0: "horda_zumbi", 240.0: "elite", 260.0: "horda_morcego",
 	300.0: "chefe",
@@ -29,7 +30,7 @@ func _ready() -> void:
 	var t := muro.tile_set.tile_size
 	_area = Rect2(Vector2(r.position * t), Vector2(r.size * t)).grow(-48.0)
 	# Começa com ação: um grupo já vindo na direção do jogador.
-	_cerco.call_deferred(zumbi, 6, 200.0)
+	_cerco.call_deferred(zumbi, 8, 170.0)
 
 
 func _physics_process(delta: float) -> void:
@@ -50,7 +51,7 @@ func _physics_process(delta: float) -> void:
 
 func _sortear(t: float) -> PackedScene:
 	var tabela := [[zumbi, 10.0]]
-	if t > 30.0: tabela.append([morcego, minf(2.0 + t / 20.0, 8.0)])
+	if t > 20.0: tabela.append([morcego, minf(2.0 + t / 20.0, 8.0)])
 	var total := 0.0
 	for linha in tabela: total += linha[1]
 	var r := randf() * total
@@ -63,6 +64,16 @@ func _sortear(t: float) -> PackedScene:
 
 func _evento(nome: String) -> void:
 	match nome:
+		# Os dois primeiros eventos ensinam o jogo: o anel fechado obriga a usar
+		# o dash, e os morcegos mostram que ficar parado não é seguro.
+		"primeiro_cerco":
+			Jogo.mensagem.emit("Estão cercando você! Aperte ESPAÇO para dar dash.")
+			_cerco(zumbi, 10, 150.0)
+		"primeiros_morcegos":
+			Jogo.mensagem.emit("Morcegos! Eles são rápidos.")
+			var ponto := _ponto_fora_da_tela()
+			for i in 4:
+				_spawnar(morcego, _ponto_valido(ponto + Vector2(randf_range(-30, 30), randf_range(-30, 30))), true)
 		"horda_zumbi":
 			Jogo.mensagem.emit("Uma horda está cercando você!")
 			_cerco(zumbi, 18)

@@ -4,11 +4,13 @@ extends Control
 const CENA_JOGO := "res://cenas/arena.tscn"
 const CENA_COMANDOS := "res://cenas/telas/comandos.tscn"
 const CENA_CREDITOS := "res://cenas/telas/creditos.tscn"
+const CENA_CONFIGURACOES := "res://cenas/telas/configuracoes.tscn"
 
 
 func _ready() -> void:
 	$Botoes/Jogar.pressed.connect(_ir_para.bind(CENA_JOGO))
 	$Botoes/Comandos.pressed.connect(_ir_para.bind(CENA_COMANDOS))
+	$Botoes/Configuracoes.pressed.connect(_ir_para.bind(CENA_CONFIGURACOES))
 	$Botoes/Creditos.pressed.connect(_ir_para.bind(CENA_CREDITOS))
 	$Botoes/Sair.pressed.connect(get_tree().quit)
 	$Botoes/Sair.visible = not OS.has_feature("web")  # no navegador não dá para fechar a página

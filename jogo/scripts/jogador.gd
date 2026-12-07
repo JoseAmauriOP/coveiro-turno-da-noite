@@ -27,6 +27,9 @@ var _recarga: float = 0.0
 var _direcao_dash: Vector2 = Vector2.RIGHT
 var _ultima_direcao: Vector2 = Vector2.RIGHT
 var _empurrao: Vector2 = Vector2.ZERO
+## Velocidade só do andar (sem o empurrão). Fica separada porque, se o
+## empurrão fosse somado em "velocity", ele se acumularia a cada quadro.
+var _velocidade_andar: Vector2 = Vector2.ZERO
 var _tremor: float = 0.0
 var _morto: bool = false
 
@@ -61,9 +64,11 @@ func _physics_process(delta: float) -> void:
 		_dash()
 
 	if _dashando:
-		velocity = _direcao_dash * velocidade_dash
+		_velocidade_andar = _direcao_dash * velocidade_dash
+		velocity = _velocidade_andar
 	else:
-		velocity = velocity.move_toward(direcao * velocidade, aceleracao * delta) + _empurrao
+		_velocidade_andar = _velocidade_andar.move_toward(direcao * velocidade, aceleracao * delta)
+		velocity = _velocidade_andar + _empurrao
 	_empurrao = _empurrao.move_toward(Vector2.ZERO, 800.0 * delta)
 	move_and_slide()
 

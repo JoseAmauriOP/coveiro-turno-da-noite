@@ -2,6 +2,65 @@
 
 [ext_resource type="Script" path="res://scripts/telas/voltar_ao_inicio.gd" id="1"]
 [ext_resource type="Texture2D" path="res://arte/capa.png" id="2"]
+[ext_resource type="Texture2D" path="res://cenas/telas/icones/arte.svg" id="icone_arte"]
+[ext_resource type="Texture2D" path="res://cenas/telas/icones/som.svg" id="icone_som"]
+[ext_resource type="Texture2D" path="res://cenas/telas/icones/motor.svg" id="icone_motor"]
+[ext_resource type="Texture2D" path="res://cenas/telas/icones/mapa.svg" id="icone_mapa"]
+
+[sub_resource type="StyleBoxFlat" id="painel"]
+content_margin_left = 0
+content_margin_top = 0
+content_margin_right = 0
+content_margin_bottom = 0
+bg_color = Color(0.07, 0.06, 0.11, 0.94)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="cartao"]
+content_margin_left = 8
+content_margin_top = 5
+content_margin_right = 8
+content_margin_bottom = 5
+bg_color = Color(0.15, 0.13, 0.21, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="tecla"]
+content_margin_left = 4
+content_margin_top = 1
+content_margin_right = 4
+content_margin_bottom = 1
+bg_color = Color(0.27, 0.23, 0.35, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="botao"]
+content_margin_left = 18
+content_margin_top = 4
+content_margin_right = 18
+content_margin_bottom = 4
+bg_color = Color(1, 0.82, 0.4, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="botao_claro"]
+content_margin_left = 18
+content_margin_top = 4
+content_margin_right = 18
+content_margin_bottom = 4
+bg_color = Color(1, 0.9, 0.62, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
 
 [node name="Creditos" type="Control"]
 layout_mode = 3
@@ -32,6 +91,21 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.03, 0.02, 0.07, 0.78)
 
+[node name="Painel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -164.0
+offset_right = 240.0
+offset_bottom = 164.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("painel")
+
 [node name="Caixa" type="VBoxContainer" parent="."]
 layout_mode = 1
 anchors_preset = 8
@@ -39,35 +113,229 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -250.0
-offset_top = -130.0
-offset_right = 250.0
-offset_bottom = 130.0
+offset_left = -230.0
+offset_top = -156.0
+offset_right = 230.0
+offset_bottom = 156.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 14
+theme_override_constants/separation = 6
+alignment = 1
 
 [node name="Titulo" type="Label" parent="Caixa"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 18
 theme_override_colors/font_color = Color(1, 0.82, 0.4, 1)
-theme_override_font_sizes/font_size = 28
 text = "CRÉDITOS"
 horizontal_alignment = 1
 
-[node name="Texto" type="Label" parent="Caixa"]
+[node name="Subtitulo" type="Label" parent="Caixa"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.75, 0.72, 0.82, 1)
+text = "DESENVOLVIDO POR"
+horizontal_alignment = 1
+
+[node name="Equipe" type="HBoxContainer" parent="Caixa"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Amauri" type="PanelContainer" parent="Caixa/Equipe"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("cartao")
+
+[node name="Conteudo" type="VBoxContainer" parent="Caixa/Equipe/Amauri"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Nome" type="Label" parent="Caixa/Equipe/Amauri/Conteudo"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "Desenvolvido por
-José Amauri Patrício  e  João Lucas Pinto Taveira
-
-Arte (personagens, inimigos, itens, texturas e capa): gerada com IA — Nano Banana (Google Gemini)
-Tileset e animações: montados pela equipe a partir das imagens geradas
-Músicas e efeitos sonoros: gerados por código pela equipe
-Motor: Godot Engine 4.7 — licença MIT"
+theme_override_colors/font_color = Color(1, 0.82, 0.4, 1)
+text = "José Amauri Patrício"
 horizontal_alignment = 1
+
+[node name="Funcao" type="Label" parent="Caixa/Equipe/Amauri/Conteudo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.85, 0.83, 0.9, 1)
+text = "Jogabilidade, inimigos e animações"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Joao" type="PanelContainer" parent="Caixa/Equipe"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("cartao")
+
+[node name="Conteudo" type="VBoxContainer" parent="Caixa/Equipe/Joao"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Nome" type="Label" parent="Caixa/Equipe/Joao/Conteudo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(1, 0.82, 0.4, 1)
+text = "João Lucas Pinto Taveira"
+horizontal_alignment = 1
+
+[node name="Funcao" type="Label" parent="Caixa/Equipe/Joao/Conteudo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.85, 0.83, 0.9, 1)
+text = "Telas, áudio e sistemas"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Cartoes" type="GridContainer" parent="Caixa"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="Arte" type="PanelContainer" parent="Caixa/Cartoes"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("cartao")
+
+[node name="Conteudo" type="VBoxContainer" parent="Caixa/Cartoes/Arte"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Cabecalho" type="HBoxContainer" parent="Caixa/Cartoes/Arte/Conteudo"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Icone" type="TextureRect" parent="Caixa/Cartoes/Arte/Conteudo/Cabecalho"]
+layout_mode = 2
+custom_minimum_size = Vector2(12, 12)
+size_flags_vertical = 4
+texture = ExtResource("icone_arte")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nome" type="Label" parent="Caixa/Cartoes/Arte/Conteudo/Cabecalho"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "ARTE"
+
+[node name="Texto" type="Label" parent="Caixa/Cartoes/Arte/Conteudo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.85, 0.83, 0.9, 1)
+text = "Personagens, inimigos, itens, texturas e capa gerados com IA: Nano Banana (Google Gemini)."
+autowrap_mode = 3
+
+[node name="Montagem" type="PanelContainer" parent="Caixa/Cartoes"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("cartao")
+
+[node name="Conteudo" type="VBoxContainer" parent="Caixa/Cartoes/Montagem"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Cabecalho" type="HBoxContainer" parent="Caixa/Cartoes/Montagem/Conteudo"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Icone" type="TextureRect" parent="Caixa/Cartoes/Montagem/Conteudo/Cabecalho"]
+layout_mode = 2
+custom_minimum_size = Vector2(12, 12)
+size_flags_vertical = 4
+texture = ExtResource("icone_mapa")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nome" type="Label" parent="Caixa/Cartoes/Montagem/Conteudo/Cabecalho"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "MONTAGEM"
+
+[node name="Texto" type="Label" parent="Caixa/Cartoes/Montagem/Conteudo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.85, 0.83, 0.9, 1)
+text = "Tileset e animações montados pela equipe a partir das imagens geradas."
+autowrap_mode = 3
+
+[node name="Audio" type="PanelContainer" parent="Caixa/Cartoes"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("cartao")
+
+[node name="Conteudo" type="VBoxContainer" parent="Caixa/Cartoes/Audio"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Cabecalho" type="HBoxContainer" parent="Caixa/Cartoes/Audio/Conteudo"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Icone" type="TextureRect" parent="Caixa/Cartoes/Audio/Conteudo/Cabecalho"]
+layout_mode = 2
+custom_minimum_size = Vector2(12, 12)
+size_flags_vertical = 4
+texture = ExtResource("icone_som")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nome" type="Label" parent="Caixa/Cartoes/Audio/Conteudo/Cabecalho"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "ÁUDIO"
+
+[node name="Texto" type="Label" parent="Caixa/Cartoes/Audio/Conteudo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.85, 0.83, 0.9, 1)
+text = "Músicas e efeitos sonoros gerados por código pela equipe."
+autowrap_mode = 3
+
+[node name="Motor" type="PanelContainer" parent="Caixa/Cartoes"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("cartao")
+
+[node name="Conteudo" type="VBoxContainer" parent="Caixa/Cartoes/Motor"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Cabecalho" type="HBoxContainer" parent="Caixa/Cartoes/Motor/Conteudo"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Icone" type="TextureRect" parent="Caixa/Cartoes/Motor/Conteudo/Cabecalho"]
+layout_mode = 2
+custom_minimum_size = Vector2(12, 12)
+size_flags_vertical = 4
+texture = ExtResource("icone_motor")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nome" type="Label" parent="Caixa/Cartoes/Motor/Conteudo/Cabecalho"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "MOTOR"
+
+[node name="Texto" type="Label" parent="Caixa/Cartoes/Motor/Conteudo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.85, 0.83, 0.9, 1)
+text = "Godot Engine 4.7, licença MIT."
 autowrap_mode = 3
 
 [node name="Voltar" type="Button" parent="Caixa"]
 layout_mode = 2
 size_flags_horizontal = 4
-text = "Voltar"
+theme_override_colors/font_color = Color(0.1, 0.07, 0.12, 1)
+theme_override_colors/font_hover_color = Color(0.1, 0.07, 0.12, 1)
+theme_override_colors/font_focus_color = Color(0.1, 0.07, 0.12, 1)
+theme_override_colors/font_pressed_color = Color(0.1, 0.07, 0.12, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("botao")
+theme_override_styles/hover = SubResource("botao_claro")
+theme_override_styles/pressed = SubResource("botao")
+theme_override_styles/focus = SubResource("botao_claro")
+text = "VOLTAR"

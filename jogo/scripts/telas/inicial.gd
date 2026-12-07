@@ -2,10 +2,12 @@ extends Control
 ## Tela inicial: a primeira cena do jogo.
 
 const CENA_JOGO := "res://cenas/arena.tscn"
+const CENA_COMANDOS := "res://cenas/telas/comandos.tscn"
 
 
 func _ready() -> void:
 	$Botoes/Jogar.pressed.connect(_ir_para.bind(CENA_JOGO))
+	$Botoes/Comandos.pressed.connect(_ir_para.bind(CENA_COMANDOS))
 	$Botoes/Sair.pressed.connect(get_tree().quit)
 	$Botoes/Sair.visible = not OS.has_feature("web")  # no navegador não dá para fechar a página
 	if Jogo.recorde_abates > 0:

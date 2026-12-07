@@ -115,7 +115,7 @@ anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
 offset_left = -70.0
-offset_top = -90.0
+offset_top = -170.0
 offset_right = 70.0
 offset_bottom = -30.0
 grow_horizontal = 2
@@ -125,6 +125,10 @@ theme_override_constants/separation = 6
 [node name="Jogar" type="Button" parent="Botoes"]
 layout_mode = 2
 text = "Jogar"
+
+[node name="Comandos" type="Button" parent="Botoes"]
+layout_mode = 2
+text = "Comandos"
 
 [node name="Sair" type="Button" parent="Botoes"]
 layout_mode = 2

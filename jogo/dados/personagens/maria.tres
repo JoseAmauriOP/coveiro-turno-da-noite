@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Personagem" format=3]
+
+[ext_resource type="Script" path="res://scripts/personagem.gd" id="1"]
+[ext_resource type="SpriteFrames" path="res://arte/quadros/jogador.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = "maria"
+nome = "Maria"
+descricao = "Coveira nova no turno da noite. Não tem medo de defunto."
+quadros = ExtResource("2")

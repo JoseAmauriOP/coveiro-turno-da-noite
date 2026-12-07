@@ -16,6 +16,11 @@ var volumes: Dictionary = {"Master": 0.8, "Musica": 0.7, "SFX": 0.8}  # de 0.0 a
 var tela_cheia: bool = false
 var duracao: float = 300.0  # duração escolhida: 180 ou 300 segundos
 
+## Personagens jogáveis, na ordem em que aparecem na tela de escolha.
+const PERSONAGENS := [preload("res://dados/personagens/francisco.tres"), preload("res://dados/personagens/maria.tres")]
+## Personagem escolhido para a próxima partida.
+var personagem: Personagem = PERSONAGENS[0]
+
 var tempo: float = 0.0
 var abates: int = 0
 var nivel: int = 1

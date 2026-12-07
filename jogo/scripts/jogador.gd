@@ -44,6 +44,8 @@ var _morto: bool = false
 
 func _ready() -> void:
 	vida = vida_max
+	sprite.sprite_frames = Jogo.personagem.quadros  # Francisco ou Maria (escolhido antes da partida)
+	sprite.play("parado")
 	sprite.offset.y = -sprite.sprite_frames.get_frame_texture("parado", 0).get_height() / 2.0
 	hurtbox.recebeu_dano.connect(_on_recebeu_dano)
 	$Coletor.area_entered.connect(_on_coletor_area_entered)

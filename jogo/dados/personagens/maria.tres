@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Personagem" format=3]
 
 [ext_resource type="Script" path="res://scripts/personagem.gd" id="1"]
-[ext_resource type="SpriteFrames" path="res://arte/quadros/jogador.tres" id="2"]
+[ext_resource type="SpriteFrames" path="res://arte/quadros/maria.tres" id="2"]
 
 [resource]
 script = ExtResource("1")

@@ -111,3 +111,23 @@ Seamless tileable texture, viewed straight from above, 16-bit pixel art, flat ev
 ```
 16-bit pixel art, wide 16:9 landscape. A spooky cemetery at night: huge full moon top right, purple-blue sky with stars, rows of tombstone silhouettes, a crooked iron gate, a dead tree, pairs of glowing yellow eyes in the dark. Big empty space in the upper center for the title. No text.
 ```
+
+---
+## Maria, a segunda personagem jogável (fundo verde)
+
+Faça na ordem: primeiro a Maria parada, depois as duas folhas de animação usando a Maria como referência.
+
+### 18. `maria.png` — Maria  ➜ **anexe o jogador.jpeg**
+```
+16-bit pixel art game sprite, top-down 3/4 view like Stardew Valley, single character centered, full body, facing right, thick dark outline, limited palette, crisp pixels, no anti-aliasing, no ground shadow, no text. Background: solid flat pure green #00FF00, nothing else. Do not use bright green on the character. A young woman gravedigger with a determined expression, long dark brown hair in a single thick braid, dark brown wide-brimmed hat with a mustard-yellow band, long burgundy work coat, dark trousers and heavy boots, holding a shovel over her shoulder and a sawed-off shotgun in the other hand. Same pose, body proportions, height and framing as the attached character. Use the same pixel art style, palette and outline thickness as the attached image.
+```
+
+### 19. `maria_parado.png` — folha "parado", 2 quadros  ➜ **anexe o maria.png e o jogador_parado.jpeg**
+```
+Pixel art sprite sheet: 2 frames side by side in a single horizontal row, evenly spaced, same size and same baseline. Idle breathing animation of the character in the first attached image: frame 1 neutral pose, frame 2 shoulders and chest one pixel lower, everything else identical. Facing right. Keep exactly the same character design, colors, size, pixel art style and outline thickness. Follow the layout of the second attached image, but draw only the character from the first image. Background: solid flat pure green #00FF00, no ground shadow, no text, no numbers, no frame borders.
+```
+
+### 20. `maria_andar.png` — folha "andar", 4 quadros  ➜ **anexe o maria.png e o jogador_andar.jpeg**
+```
+Pixel art sprite sheet: 4 frames side by side in a single horizontal row, evenly spaced, same size and same baseline. Walk cycle of the character in the first attached image, walking to the right: frame 1 right foot forward, frame 2 legs passing, frame 3 left foot forward, frame 4 legs passing. The body bobs slightly, the upper body, shovel and shotgun stay almost still. Keep exactly the same character design, colors, size, pixel art style and outline thickness. Follow the layout of the second attached image, but draw only the character from the first image. Background: solid flat pure green #00FF00, no ground shadow, no text, no numbers, no frame borders.
+```

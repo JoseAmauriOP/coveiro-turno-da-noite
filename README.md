@@ -1,6 +1,8 @@
 # COVEIRO: Turno da Noite (Trabalho Final)
 *Arena roguelite (gênero "survivors") em Godot 4.7. Equipe: José Amauri Patrício e João Lucas Pinto Taveira*
 
+**Jogue no navegador:** https://joaolucasptaveira.itch.io/jogo-coveiro-turno-d
+
 Você é o coveiro e os mortos estão levantando. Suas armas **miram sozinhas**: seu trabalho
 é se movimentar, pegar as gemas de XP e escolher melhorias. Aguente **5 minutos** e derrote o **Ceifador**.
 

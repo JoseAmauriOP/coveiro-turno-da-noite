@@ -1,0 +1,457 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/telas/voltar_ao_inicio.gd" id="1"]
+[ext_resource type="Texture2D" path="res://arte/capa.png" id="2"]
+[ext_resource type="Texture2D" path="res://cenas/telas/icones/andar.svg" id="icone_andar"]
+[ext_resource type="Texture2D" path="res://cenas/telas/icones/dash.svg" id="icone_dash"]
+[ext_resource type="Texture2D" path="res://cenas/telas/icones/melhoria.svg" id="icone_melhoria"]
+[ext_resource type="Texture2D" path="res://cenas/telas/icones/pausa.svg" id="icone_pausa"]
+[ext_resource type="Texture2D" path="res://cenas/telas/icones/missao.svg" id="icone_missao"]
+[ext_resource type="Texture2D" path="res://cenas/telas/icones/objetivo.svg" id="icone_objetivo"]
+
+[sub_resource type="StyleBoxFlat" id="painel"]
+content_margin_left = 0
+content_margin_top = 0
+content_margin_right = 0
+content_margin_bottom = 0
+bg_color = Color(0.07, 0.06, 0.11, 0.94)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="cartao"]
+content_margin_left = 8
+content_margin_top = 5
+content_margin_right = 8
+content_margin_bottom = 5
+bg_color = Color(0.15, 0.13, 0.21, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="tecla"]
+content_margin_left = 4
+content_margin_top = 1
+content_margin_right = 4
+content_margin_bottom = 1
+bg_color = Color(0.27, 0.23, 0.35, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="botao"]
+content_margin_left = 18
+content_margin_top = 4
+content_margin_right = 18
+content_margin_bottom = 4
+bg_color = Color(1, 0.82, 0.4, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="botao_claro"]
+content_margin_left = 18
+content_margin_top = 4
+content_margin_right = 18
+content_margin_bottom = 4
+bg_color = Color(1, 0.9, 0.62, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Comandos" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Fundo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Escurecer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.02, 0.07, 0.78)
+
+[node name="Painel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -170.0
+offset_right = 240.0
+offset_bottom = 170.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("painel")
+
+[node name="Caixa" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -164.0
+offset_right = 230.0
+offset_bottom = 164.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 5
+alignment = 1
+
+[node name="Titulo" type="Label" parent="Caixa"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+theme_override_colors/font_color = Color(1, 0.82, 0.4, 1)
+text = "COMO JOGAR"
+horizontal_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="Caixa"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 8
+theme_override_colors/font_color = Color(0.75, 0.72, 0.82, 1)
+text = "GUIA DE SOBREVIVÊNCIA"
+horizontal_alignment = 1
+
+[node name="Cartoes" type="GridContainer" parent="Caixa"]
+layout_mode = 2
+theme_override_constants/h_separation = 6
+theme_override_constants/v_separation = 6
+columns = 2
+
+[node name="Movimentacao" type="PanelContainer" parent="Caixa/Cartoes"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("cartao")
+
+[node name="Conteudo" type="VBoxContainer" parent="Caixa/Cartoes/Movimentacao"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Cabecalho" type="HBoxContainer" parent="Caixa/Cartoes/Movimentacao/Conteudo"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Icone" type="TextureRect" parent="Caixa/Cartoes/Movimentacao/Conteudo/Cabecalho"]
+layout_mode = 2
+custom_minimum_size = Vector2(12, 12)
+size_flags_vertical = 4
+texture = ExtResource("icone_andar")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nome" type="Label" parent="Caixa/Cartoes/Movimentacao/Conteudo/Cabecalho"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "MOVIMENTAÇÃO"
+
+[node name="Teclas" type="HBoxContainer" parent="Caixa/Cartoes/Movimentacao/Conteudo"]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Tecla1" type="Label" parent="Caixa/Cartoes/Movimentacao/Conteudo/Teclas"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "W"
+custom_minimum_size = Vector2(18, 0)
+theme_override_styles/normal = SubResource("tecla")
+horizontal_alignment = 1
+
+[node name="Tecla2" type="Label" parent="Caixa/Cartoes/Movimentacao/Conteudo/Teclas"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "A"
+custom_minimum_size = Vector2(18, 0)
+theme_override_styles/normal = SubResource("tecla")
+horizontal_alignment = 1
+
+[node name="Tecla3" type="Label" parent="Caixa/Cartoes/Movimentacao/Conteudo/Teclas"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "S"
+custom_minimum_size = Vector2(18, 0)
+theme_override_styles/normal = SubResource("tecla")
+horizontal_alignment = 1
+
+[node name="Tecla4" type="Label" parent="Caixa/Cartoes/Movimentacao/Conteudo/Teclas"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "D"
+custom_minimum_size = Vector2(18, 0)
+theme_override_styles/normal = SubResource("tecla")
+horizontal_alignment = 1
+
+[node name="Descricao" type="Label" parent="Caixa/Cartoes/Movimentacao/Conteudo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.85, 0.83, 0.9, 1)
+text = "Use WASD ou as setas para andar."
+
+[node name="Dash" type="PanelContainer" parent="Caixa/Cartoes"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("cartao")
+
+[node name="Conteudo" type="VBoxContainer" parent="Caixa/Cartoes/Dash"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Cabecalho" type="HBoxContainer" parent="Caixa/Cartoes/Dash/Conteudo"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Icone" type="TextureRect" parent="Caixa/Cartoes/Dash/Conteudo/Cabecalho"]
+layout_mode = 2
+custom_minimum_size = Vector2(12, 12)
+size_flags_vertical = 4
+texture = ExtResource("icone_dash")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nome" type="Label" parent="Caixa/Cartoes/Dash/Conteudo/Cabecalho"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "DASH"
+
+[node name="Teclas" type="HBoxContainer" parent="Caixa/Cartoes/Dash/Conteudo"]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Tecla1" type="Label" parent="Caixa/Cartoes/Dash/Conteudo/Teclas"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "ESPAÇO"
+custom_minimum_size = Vector2(18, 0)
+theme_override_styles/normal = SubResource("tecla")
+horizontal_alignment = 1
+
+[node name="Tecla2" type="Label" parent="Caixa/Cartoes/Dash/Conteudo/Teclas"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "SHIFT"
+custom_minimum_size = Vector2(18, 0)
+theme_override_styles/normal = SubResource("tecla")
+horizontal_alignment = 1
+
+[node name="Descricao" type="Label" parent="Caixa/Cartoes/Dash/Conteudo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.85, 0.83, 0.9, 1)
+text = "Fica invencível por um instante. Ou botão direito."
+
+[node name="Melhorias" type="PanelContainer" parent="Caixa/Cartoes"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("cartao")
+
+[node name="Conteudo" type="VBoxContainer" parent="Caixa/Cartoes/Melhorias"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Cabecalho" type="HBoxContainer" parent="Caixa/Cartoes/Melhorias/Conteudo"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Icone" type="TextureRect" parent="Caixa/Cartoes/Melhorias/Conteudo/Cabecalho"]
+layout_mode = 2
+custom_minimum_size = Vector2(12, 12)
+size_flags_vertical = 4
+texture = ExtResource("icone_melhoria")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nome" type="Label" parent="Caixa/Cartoes/Melhorias/Conteudo/Cabecalho"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "MELHORIAS"
+
+[node name="Teclas" type="HBoxContainer" parent="Caixa/Cartoes/Melhorias/Conteudo"]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Tecla1" type="Label" parent="Caixa/Cartoes/Melhorias/Conteudo/Teclas"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "1"
+custom_minimum_size = Vector2(18, 0)
+theme_override_styles/normal = SubResource("tecla")
+horizontal_alignment = 1
+
+[node name="Tecla2" type="Label" parent="Caixa/Cartoes/Melhorias/Conteudo/Teclas"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "2"
+custom_minimum_size = Vector2(18, 0)
+theme_override_styles/normal = SubResource("tecla")
+horizontal_alignment = 1
+
+[node name="Tecla3" type="Label" parent="Caixa/Cartoes/Melhorias/Conteudo/Teclas"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "3"
+custom_minimum_size = Vector2(18, 0)
+theme_override_styles/normal = SubResource("tecla")
+horizontal_alignment = 1
+
+[node name="Descricao" type="Label" parent="Caixa/Cartoes/Melhorias/Conteudo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.85, 0.83, 0.9, 1)
+text = "Escolha uma das três (tecla ou clique)."
+
+[node name="Pausar" type="PanelContainer" parent="Caixa/Cartoes"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("cartao")
+
+[node name="Conteudo" type="VBoxContainer" parent="Caixa/Cartoes/Pausar"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Cabecalho" type="HBoxContainer" parent="Caixa/Cartoes/Pausar/Conteudo"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Icone" type="TextureRect" parent="Caixa/Cartoes/Pausar/Conteudo/Cabecalho"]
+layout_mode = 2
+custom_minimum_size = Vector2(12, 12)
+size_flags_vertical = 4
+texture = ExtResource("icone_pausa")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nome" type="Label" parent="Caixa/Cartoes/Pausar/Conteudo/Cabecalho"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "PAUSAR"
+
+[node name="Teclas" type="HBoxContainer" parent="Caixa/Cartoes/Pausar/Conteudo"]
+layout_mode = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Tecla1" type="Label" parent="Caixa/Cartoes/Pausar/Conteudo/Teclas"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "ESC"
+custom_minimum_size = Vector2(18, 0)
+theme_override_styles/normal = SubResource("tecla")
+horizontal_alignment = 1
+
+[node name="Tecla2" type="Label" parent="Caixa/Cartoes/Pausar/Conteudo/Teclas"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "P"
+custom_minimum_size = Vector2(18, 0)
+theme_override_styles/normal = SubResource("tecla")
+horizontal_alignment = 1
+
+[node name="Descricao" type="Label" parent="Caixa/Cartoes/Pausar/Conteudo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.85, 0.83, 0.9, 1)
+text = "Pause ou retome a partida."
+
+[node name="Missao" type="PanelContainer" parent="Caixa"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("cartao")
+
+[node name="Conteudo" type="VBoxContainer" parent="Caixa/Missao"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Cabecalho" type="HBoxContainer" parent="Caixa/Missao/Conteudo"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Icone" type="TextureRect" parent="Caixa/Missao/Conteudo/Cabecalho"]
+layout_mode = 2
+custom_minimum_size = Vector2(12, 12)
+size_flags_vertical = 4
+texture = ExtResource("icone_missao")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nome" type="Label" parent="Caixa/Missao/Conteudo/Cabecalho"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+text = "SUA MISSÃO"
+
+[node name="Texto" type="Label" parent="Caixa/Missao/Conteudo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "Você é o coveiro e os mortos estão levantando. Suas armas atacam sozinhas o inimigo mais próximo. Movimente-se, desvie e colete gemas para evoluir."
+autowrap_mode = 3
+
+[node name="Linha" type="HSeparator" parent="Caixa/Missao/Conteudo"]
+layout_mode = 2
+
+[node name="Objetivo" type="VBoxContainer" parent="Caixa/Missao/Conteudo"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Cabecalho" type="HBoxContainer" parent="Caixa/Missao/Conteudo/Objetivo"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Icone" type="TextureRect" parent="Caixa/Missao/Conteudo/Objetivo/Cabecalho"]
+layout_mode = 2
+custom_minimum_size = Vector2(12, 12)
+size_flags_vertical = 4
+texture = ExtResource("icone_objetivo")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Nome" type="Label" parent="Caixa/Missao/Conteudo/Objetivo/Cabecalho"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(1, 0.82, 0.4, 1)
+text = "OBJETIVO"
+
+[node name="Texto" type="Label" parent="Caixa/Missao/Conteudo/Objetivo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 9
+text = "Sobreviva até o relógio zerar e derrote o Ceifador para vencer. Se seus corações acabarem, você perde."
+autowrap_mode = 3
+
+[node name="Voltar" type="Button" parent="Caixa"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.1, 0.07, 0.12, 1)
+theme_override_colors/font_hover_color = Color(0.1, 0.07, 0.12, 1)
+theme_override_colors/font_focus_color = Color(0.1, 0.07, 0.12, 1)
+theme_override_colors/font_pressed_color = Color(0.1, 0.07, 0.12, 1)
+theme_override_font_sizes/font_size = 11
+theme_override_styles/normal = SubResource("botao")
+theme_override_styles/hover = SubResource("botao_claro")
+theme_override_styles/pressed = SubResource("botao")
+theme_override_styles/focus = SubResource("botao_claro")
+text = "VOLTAR"

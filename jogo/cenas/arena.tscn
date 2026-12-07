@@ -11,9 +11,13 @@
 [ext_resource type="PackedScene" path="res://cenas/inimigos/zumbi_grande.tscn" id="10_pw5y6"]
 [ext_resource type="PackedScene" path="res://cenas/inimigos/ceifador.tscn" id="11_blurf"]
 [ext_resource type="Texture2D" path="res://arte/marcador.png" id="12_6dtfb"]
-[ext_resource type="AudioStream" path="res://audio/musica.wav" id="13_m2eo3"]
 [ext_resource type="PackedScene" path="res://cenas/hud.tscn" id="14_cs6hx"]
 [ext_resource type="PackedScene" path="res://cenas/tela_nivel.tscn" id="15_s1kqw"]
+
+[ext_resource type="Shader" path="res://shaders/nevoa.gdshader" id="16_nevoa"]
+
+[sub_resource type="ShaderMaterial" id="material_nevoa"]
+shader = ExtResource("16_nevoa")
 
 [node name="Arena" type="Node2D" unique_id=958041636]
 script = ExtResource("1_bm5ls")
@@ -126,9 +130,16 @@ ceifador = ExtResource("11_blurf")
 marcador = ExtResource("12_6dtfb")
 muro = NodePath("../Muro")
 
-[node name="Musica" type="AudioStreamPlayer" parent="." unique_id=1877893374]
-stream = ExtResource("13_m2eo3")
-volume_db = -8.0
+[node name="Nevoa" type="CanvasLayer" parent="."]
+
+[node name="Tela" type="ColorRect" parent="Nevoa"]
+material = SubResource("material_nevoa")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="HUD" parent="." unique_id=1522260120 instance=ExtResource("14_cs6hx")]
 

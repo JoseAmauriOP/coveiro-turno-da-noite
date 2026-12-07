@@ -1,13 +1,20 @@
 extends Node
 ## Autoload "Jogo": estado da partida + "event bus" (sinais globais)
-## + serviços de game feel (som, hitstop, tremor, números de dano, partículas).
+## + serviços de game feel (som, hitstop, tremor, números de dano, partículas)
+## + configurações do jogador (volumes e tela cheia).
 
 signal tremer(intensidade: float)
 signal chefe_apareceu(chefe: Node2D)
 signal mensagem(texto: String)
 
-const DURACAO_ATE_CHEFE := 300.0
+const DURACAO_BASE := 300.0  # roteiro das ondas: 5 minutos
 const ARQUIVO_RECORDE := "user://recorde.cfg"
+const ARQUIVO_CONFIG := "user://configuracoes.cfg"
+const CANAIS := ["Master", "Musica", "SFX"]
+
+var volumes: Dictionary = {"Master": 0.8, "Musica": 0.7, "SFX": 0.8}  # de 0.0 a 1.0
+var tela_cheia: bool = false
+var duracao: float = 300.0  # duração escolhida: 180 ou 300 segundos
 
 var tempo: float = 0.0
 var abates: int = 0
@@ -19,12 +26,62 @@ var _terminando: bool = false
 var _sons_tocando: Dictionary = {}
 var _tom_xp: float = 1.0
 var _ultimo_xp: float = 0.0
+var _musica: AudioStreamPlayer
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS  # a música não para quando o jogo pausa
 	var cfg := ConfigFile.new()
 	if cfg.load(ARQUIVO_RECORDE) == OK:
 		recorde_abates = cfg.get_value("recorde", "abates", 0)
+	carregar_configuracoes()
+	_tocar_musica()
+
+
+## Trilha sonora: fica no autoload para não reiniciar quando a cena muda.
+func _tocar_musica() -> void:
+	_musica = AudioStreamPlayer.new()
+	_musica.stream = load("res://audio/musica.wav")
+	_musica.bus = "Musica"
+	_musica.volume_db = -8.0
+	add_child(_musica)
+	_musica.play()
+	_musica.finished.connect(_musica.play)  # quando acaba, começa de novo
+
+
+## Lê o que o jogador salvou. Sem arquivo (primeira vez), ficam os valores padrão.
+func carregar_configuracoes() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(ARQUIVO_CONFIG) == OK:
+		for canal in CANAIS:
+			volumes[canal] = cfg.get_value("audio", canal, volumes[canal])
+		tela_cheia = cfg.get_value("video", "tela_cheia", tela_cheia)
+		duracao = cfg.get_value("jogo", "duracao", duracao)
+	aplicar_configuracoes()
+
+
+## Grava as configurações atuais no computador do jogador.
+func salvar_configuracoes() -> void:
+	var cfg := ConfigFile.new()
+	for canal in CANAIS:
+		cfg.set_value("audio", canal, volumes[canal])
+	cfg.set_value("video", "tela_cheia", tela_cheia)
+	cfg.set_value("jogo", "duracao", duracao)
+	cfg.save(ARQUIVO_CONFIG)
+
+
+## Faz os valores valerem: volume de cada canal e modo da janela.
+func aplicar_configuracoes() -> void:
+	for canal in CANAIS:
+		var indice := AudioServer.get_bus_index(canal)
+		# O volume vai de 0 a 1, mas o Godot trabalha em decibéis.
+		AudioServer.set_bus_volume_db(indice, linear_to_db(volumes[canal]))
+		AudioServer.set_bus_mute(indice, volumes[canal] <= 0.0)
+	var modo := DisplayServer.WINDOW_MODE_WINDOWED
+	if tela_cheia:
+		modo = DisplayServer.WINDOW_MODE_FULLSCREEN
+	if DisplayServer.window_get_mode() != modo:
+		DisplayServer.window_set_mode(modo)
 
 
 func nova_partida() -> void:
@@ -38,9 +95,15 @@ func nova_partida() -> void:
 	get_tree().paused = false
 
 
+## "Relógio do diretor": na partida curta ele corre mais rápido, então
+## os mesmos eventos de 5 minutos cabem em 3.
+func tempo_jogo() -> float:
+	return tempo * DURACAO_BASE / duracao
+
+
 ## Vida dos inimigos cresce em degraus a cada minuto (curva de dificuldade).
 func multiplicador_vida() -> float:
-	return 1.0 + floorf(tempo / 60.0) * 0.6
+	return 1.0 + floorf(tempo_jogo() / 60.0) * 0.6
 
 
 func terminar(vitoria: bool) -> void:
@@ -57,7 +120,10 @@ func terminar(vitoria: bool) -> void:
 	tocar(load("res://audio/vitoria.wav" if vitoria else "res://audio/derrota.wav"), 0.0, 0.0)
 	await get_tree().create_timer(2.0, true, false, true).timeout
 	Engine.time_scale = 1.0
-	get_tree().change_scene_to_file("res://cenas/fim.tscn")
+	# Se a tela de nível (ou a pausa) abriu nesses 2 segundos, o jogo ficaria
+	# pausado e os botões da tela de fim não responderiam.
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://cenas/telas/vitoria.tscn" if vitoria else "res://cenas/telas/derrota.tscn")
 
 
 func inimigo_mais_proximo(de: Vector2, alcance: float) -> Node2D:
@@ -87,6 +153,7 @@ func tocar(som: AudioStream, volume_db: float = 0.0, variacao_tom: float = 0.1, 
 	p.volume_db = volume_db
 	p.pitch_scale = tom * randf_range(1.0 - variacao_tom, 1.0 + variacao_tom)
 	p.process_mode = Node.PROCESS_MODE_ALWAYS
+	p.bus = "SFX"
 	add_child(p)
 	p.play()
 	p.finished.connect(func():

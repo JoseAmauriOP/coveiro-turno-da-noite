@@ -26,13 +26,13 @@ func _ready() -> void:
 	$Pausa/Caixa/Continuar.pressed.connect(_alternar_pausa)
 	$Pausa/Caixa/Menu.pressed.connect(func():
 		get_tree().paused = false
-		get_tree().change_scene_to_file("res://cenas/menu.tscn"))
+		get_tree().change_scene_to_file("res://cenas/telas/inicial.tscn"))
 
 
 func _process(_delta: float) -> void:
-	var restante := maxf(Jogo.DURACAO_ATE_CHEFE - Jogo.tempo, 0.0)
+	var restante := maxf(Jogo.duracao - Jogo.tempo, 0.0)
 	label_tempo.text = "%02d:%02d" % [int(restante) / 60, int(restante) % 60] if restante > 0 else "CHEFE!"
-	label_abates.text = "☠ %d" % Jogo.abates
+	label_abates.text = "Abates: %d" % Jogo.abates
 	if _chefe and is_instance_valid(_chefe):
 		barra_chefe.max_value = _chefe.vida_total
 		barra_chefe.value = _chefe.vida

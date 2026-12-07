@@ -1,0 +1,150 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/telas/configuracoes.gd" id="1"]
+[ext_resource type="Texture2D" path="res://arte/capa.png" id="2"]
+
+[node name="Configuracoes" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Fundo" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Escurecer" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.02, 0.07, 0.78)
+
+[node name="Caixa" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -150.0
+offset_right = 200.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="Titulo" type="Label" parent="Caixa"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.4, 1)
+theme_override_font_sizes/font_size = 28
+text = "CONFIGURAÇÕES"
+horizontal_alignment = 1
+
+[node name="Master" type="HBoxContainer" parent="Caixa"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Rotulo" type="Label" parent="Caixa/Master"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Volume geral"
+
+[node name="Controle" type="HSlider" parent="Caixa/Master"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+
+[node name="Valor" type="Label" parent="Caixa/Master"]
+layout_mode = 2
+text = "80%"
+
+[node name="Musica" type="HBoxContainer" parent="Caixa"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Rotulo" type="Label" parent="Caixa/Musica"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Trilha sonora"
+
+[node name="Controle" type="HSlider" parent="Caixa/Musica"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+
+[node name="Valor" type="Label" parent="Caixa/Musica"]
+layout_mode = 2
+text = "70%"
+
+[node name="SFX" type="HBoxContainer" parent="Caixa"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Rotulo" type="Label" parent="Caixa/SFX"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Efeitos sonoros"
+
+[node name="Controle" type="HSlider" parent="Caixa/SFX"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+
+[node name="Valor" type="Label" parent="Caixa/SFX"]
+layout_mode = 2
+text = "80%"
+
+[node name="TelaCheia" type="HBoxContainer" parent="Caixa"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Rotulo" type="Label" parent="Caixa/TelaCheia"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Tela cheia"
+
+[node name="Controle" type="CheckButton" parent="Caixa/TelaCheia"]
+layout_mode = 2
+
+[node name="Duracao" type="HBoxContainer" parent="Caixa"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Rotulo" type="Label" parent="Caixa/Duracao"]
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+text = "Duração da partida"
+
+[node name="Controle" type="OptionButton" parent="Caixa/Duracao"]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+item_count = 2
+popup/item_0/text = "Curta (3 min)"
+popup/item_0/id = 0
+popup/item_1/text = "Normal (5 min)"
+popup/item_1/id = 1
+
+[node name="Voltar" type="Button" parent="Caixa"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Voltar"

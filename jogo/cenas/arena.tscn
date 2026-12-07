@@ -11,7 +11,6 @@
 [ext_resource type="PackedScene" path="res://cenas/inimigos/zumbi_grande.tscn" id="10_pw5y6"]
 [ext_resource type="PackedScene" path="res://cenas/inimigos/ceifador.tscn" id="11_blurf"]
 [ext_resource type="Texture2D" path="res://arte/marcador.png" id="12_6dtfb"]
-[ext_resource type="AudioStream" path="res://audio/musica.wav" id="13_m2eo3"]
 [ext_resource type="PackedScene" path="res://cenas/hud.tscn" id="14_cs6hx"]
 [ext_resource type="PackedScene" path="res://cenas/tela_nivel.tscn" id="15_s1kqw"]
 
@@ -125,10 +124,6 @@ zumbi_grande = ExtResource("10_pw5y6")
 ceifador = ExtResource("11_blurf")
 marcador = ExtResource("12_6dtfb")
 muro = NodePath("../Muro")
-
-[node name="Musica" type="AudioStreamPlayer" parent="." unique_id=1877893374]
-stream = ExtResource("13_m2eo3")
-volume_db = -8.0
 
 [node name="HUD" parent="." unique_id=1522260120 instance=ExtResource("14_cs6hx")]
 

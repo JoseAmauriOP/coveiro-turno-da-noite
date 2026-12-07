@@ -18,7 +18,6 @@ func _ready() -> void:
 	hud.atualizar_xp(0, jogador.xp_necessario(), 1)
 	tela_nivel.jogador = jogador
 	_limitar_camera()
-	$Musica.play()
 	Jogo.mensagem.emit("Sobreviva até o Ceifador aparecer. WASD anda, ESPAÇO dá dash.")
 
 

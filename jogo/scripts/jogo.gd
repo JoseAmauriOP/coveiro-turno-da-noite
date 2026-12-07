@@ -25,13 +25,27 @@ var _terminando: bool = false
 var _sons_tocando: Dictionary = {}
 var _tom_xp: float = 1.0
 var _ultimo_xp: float = 0.0
+var _musica: AudioStreamPlayer
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS  # a música não para quando o jogo pausa
 	var cfg := ConfigFile.new()
 	if cfg.load(ARQUIVO_RECORDE) == OK:
 		recorde_abates = cfg.get_value("recorde", "abates", 0)
 	carregar_configuracoes()
+	_tocar_musica()
+
+
+## Trilha sonora: fica no autoload para não reiniciar quando a cena muda.
+func _tocar_musica() -> void:
+	_musica = AudioStreamPlayer.new()
+	_musica.stream = load("res://audio/musica.wav")
+	_musica.bus = "Musica"
+	_musica.volume_db = -8.0
+	add_child(_musica)
+	_musica.play()
+	_musica.finished.connect(_musica.play)  # quando acaba, começa de novo
 
 
 ## Lê o que o jogador salvou. Sem arquivo (primeira vez), ficam os valores padrão.
@@ -127,6 +141,7 @@ func tocar(som: AudioStream, volume_db: float = 0.0, variacao_tom: float = 0.1, 
 	p.volume_db = volume_db
 	p.pitch_scale = tom * randf_range(1.0 - variacao_tom, 1.0 + variacao_tom)
 	p.process_mode = Node.PROCESS_MODE_ALWAYS
+	p.bus = "SFX"
 	add_child(p)
 	p.play()
 	p.finished.connect(func():

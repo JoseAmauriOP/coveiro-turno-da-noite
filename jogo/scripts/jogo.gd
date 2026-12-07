@@ -1,6 +1,7 @@
 extends Node
 ## Autoload "Jogo": estado da partida + "event bus" (sinais globais)
-## + serviços de game feel (som, hitstop, tremor, números de dano, partículas).
+## + serviços de game feel (som, hitstop, tremor, números de dano, partículas)
+## + configurações do jogador (volumes e tela cheia).
 
 signal tremer(intensidade: float)
 signal chefe_apareceu(chefe: Node2D)
@@ -8,6 +9,11 @@ signal mensagem(texto: String)
 
 const DURACAO_ATE_CHEFE := 300.0
 const ARQUIVO_RECORDE := "user://recorde.cfg"
+const ARQUIVO_CONFIG := "user://configuracoes.cfg"
+const CANAIS := ["Master", "Musica", "SFX"]
+
+var volumes: Dictionary = {"Master": 0.8, "Musica": 0.7, "SFX": 0.8}  # de 0.0 a 1.0
+var tela_cheia: bool = false
 
 var tempo: float = 0.0
 var abates: int = 0
@@ -25,6 +31,40 @@ func _ready() -> void:
 	var cfg := ConfigFile.new()
 	if cfg.load(ARQUIVO_RECORDE) == OK:
 		recorde_abates = cfg.get_value("recorde", "abates", 0)
+	carregar_configuracoes()
+
+
+## Lê o que o jogador salvou. Sem arquivo (primeira vez), ficam os valores padrão.
+func carregar_configuracoes() -> void:
+	var cfg := ConfigFile.new()
+	if cfg.load(ARQUIVO_CONFIG) == OK:
+		for canal in CANAIS:
+			volumes[canal] = cfg.get_value("audio", canal, volumes[canal])
+		tela_cheia = cfg.get_value("video", "tela_cheia", tela_cheia)
+	aplicar_configuracoes()
+
+
+## Grava as configurações atuais no computador do jogador.
+func salvar_configuracoes() -> void:
+	var cfg := ConfigFile.new()
+	for canal in CANAIS:
+		cfg.set_value("audio", canal, volumes[canal])
+	cfg.set_value("video", "tela_cheia", tela_cheia)
+	cfg.save(ARQUIVO_CONFIG)
+
+
+## Faz os valores valerem: volume de cada canal e modo da janela.
+func aplicar_configuracoes() -> void:
+	for canal in CANAIS:
+		var indice := AudioServer.get_bus_index(canal)
+		# O volume vai de 0 a 1, mas o Godot trabalha em decibéis.
+		AudioServer.set_bus_volume_db(indice, linear_to_db(volumes[canal]))
+		AudioServer.set_bus_mute(indice, volumes[canal] <= 0.0)
+	var modo := DisplayServer.WINDOW_MODE_WINDOWED
+	if tela_cheia:
+		modo = DisplayServer.WINDOW_MODE_FULLSCREEN
+	if DisplayServer.window_get_mode() != modo:
+		DisplayServer.window_set_mode(modo)
 
 
 func nova_partida() -> void:

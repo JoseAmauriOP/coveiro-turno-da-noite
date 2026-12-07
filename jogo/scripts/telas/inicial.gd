@@ -1,14 +1,14 @@
 extends Control
 ## Tela inicial: a primeira cena do jogo.
 
-const CENA_JOGO := "res://cenas/arena.tscn"
+const CENA_ESCOLHA := "res://cenas/telas/escolha_personagem.tscn"
 const CENA_COMANDOS := "res://cenas/telas/comandos.tscn"
 const CENA_CREDITOS := "res://cenas/telas/creditos.tscn"
 const CENA_CONFIGURACOES := "res://cenas/telas/configuracoes.tscn"
 
 
 func _ready() -> void:
-	$Botoes/Jogar.pressed.connect(_ir_para.bind(CENA_JOGO))
+	$Botoes/Jogar.pressed.connect(_ir_para.bind(CENA_ESCOLHA))
 	$Botoes/Comandos.pressed.connect(_ir_para.bind(CENA_COMANDOS))
 	$Botoes/Configuracoes.pressed.connect(_ir_para.bind(CENA_CONFIGURACOES))
 	$Botoes/Creditos.pressed.connect(_ir_para.bind(CENA_CREDITOS))

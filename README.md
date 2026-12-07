@@ -22,13 +22,13 @@ Cada um apresenta e explica a sua parte.
 | Área | Responsável | Arquivos |
 |---|---|---|
 | **Jogabilidade**: jogador, armas, melhorias, inimigos, Ceifador, diretor de ondas, colisões, animações dos personagens | José Amauri Patrício | `scripts/jogador.gd`, `scripts/armas/`, `scripts/inimigos/`, `scripts/diretor.gd`, `scripts/gema.gd`, `scripts/melhoria.gd`, `scripts/tela_nivel.gd`, `scripts/componentes/`, `cenas/inimigos/`, `cenas/armas/`, `arte/quadros/`, `dados/melhorias/` |
-| **Telas e sistemas**: 7 telas e navegação, configurações, canais de áudio, HUD, shader, exportação web/itch.io | João Lucas Pinto Taveira | `cenas/telas/`, `scripts/telas/`, `scripts/hud.gd`, `scripts/jogo.gd` (configurações e música), `default_bus_layout.tres`, `shaders/`, `export_presets.cfg` |
+| **Telas e sistemas**: 8 telas e navegação, configurações, canais de áudio, HUD, shader, exportação web/itch.io | João Lucas Pinto Taveira | `cenas/telas/`, `scripts/telas/`, `scripts/hud.gd`, `scripts/jogo.gd` (configurações e música), `default_bus_layout.tres`, `shaders/`, `export_presets.cfg` |
 | GDD | os dois | `docs/` |
 
 ## Requisitos do professor
 | Exigência | Onde |
 |---|---|
-| Tela inicial + Iniciar jogo | `cenas/telas/inicial.tscn` (primeira cena, com AnimationPlayer no título) → `cenas/arena.tscn` |
+| Tela inicial + Iniciar jogo | `cenas/telas/inicial.tscn` (primeira cena, com AnimationPlayer no título) → `cenas/telas/escolha_personagem.tscn` (escolha entre Francisco e Maria) → `cenas/arena.tscn` |
 | Créditos, Comandos, Configurações (voltam à inicial) | `cenas/telas/creditos.tscn`, `comandos.tscn` e `configuracoes.tscn` (botão Voltar ou Esc) |
 | Vitória e Derrota (voltam à inicial) | `cenas/telas/vitoria.tscn` e `derrota.tscn`, abertas por `scripts/jogo.gd` (`terminar`) |
 | Áudio: canais Master, Música, SFX | `default_bus_layout.tres` + `scripts/jogo.gd` (`aplicar_configuracoes`), ajustados na tela de configurações |

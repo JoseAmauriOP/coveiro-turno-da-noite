@@ -7,7 +7,7 @@ const CENA_INICIAL := "res://cenas/telas/inicial.tscn"
 
 func _ready() -> void:
 	var t := int(Jogo.tempo)
-	var texto := "Tempo: %02d:%02d     Nível: %d     Abates: %d" % [t / 60, t % 60, Jogo.nivel, Jogo.abates]
+	var texto := "%s  |  Tempo: %02d:%02d   Nível: %d   Abates: %d" % [Jogo.personagem.nome, t / 60, t % 60, Jogo.nivel, Jogo.abates]
 	if Jogo.recorde_novo:
 		texto += "\n\nNOVO RECORDE!"
 	else:

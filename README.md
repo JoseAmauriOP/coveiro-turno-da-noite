@@ -1,5 +1,5 @@
 # COVEIRO: Turno da Noite (Trabalho Final)
-*Arena roguelite (gênero "survivors") em Godot 4.7. Equipe: José Amauri Patrício e NOME_DO_COLEGA*
+*Arena roguelite (gênero "survivors") em Godot 4.7. Equipe: José Amauri Patrício e João Lucas Pinto Taveira*
 
 Você é o coveiro e os mortos estão levantando. Suas armas **miram sozinhas**: seu trabalho
 é se movimentar, pegar as gemas de XP e escolher melhorias. Aguente **5 minutos** e derrote o **Ceifador**.
@@ -20,19 +20,19 @@ Cada um apresenta e explica a sua parte.
 | Área | Responsável | Arquivos |
 |---|---|---|
 | **Jogabilidade**: jogador, armas, melhorias, inimigos, Ceifador, diretor de ondas, colisões, animações dos personagens | José Amauri Patrício | `scripts/jogador.gd`, `scripts/armas/`, `scripts/inimigos/`, `scripts/diretor.gd`, `scripts/gema.gd`, `scripts/melhoria.gd`, `scripts/tela_nivel.gd`, `scripts/componentes/`, `cenas/inimigos/`, `cenas/armas/`, `arte/quadros/`, `dados/melhorias/` |
-| **Telas e sistemas**: 7 telas e navegação, configurações, canais de áudio, HUD, shader, exportação web/itch.io | NOME_DO_COLEGA | `cenas/telas/`, `scripts/telas/`, `scripts/hud.gd`, `scripts/jogo.gd` (configurações e música), `default_bus_layout.tres`, `shaders/`, `export_presets.cfg` |
+| **Telas e sistemas**: 7 telas e navegação, configurações, canais de áudio, HUD, shader, exportação web/itch.io | João Lucas Pinto Taveira | `cenas/telas/`, `scripts/telas/`, `scripts/hud.gd`, `scripts/jogo.gd` (configurações e música), `default_bus_layout.tres`, `shaders/`, `export_presets.cfg` |
 | GDD | os dois | `docs/` |
 
 ## Requisitos do professor
 | Exigência | Onde |
 |---|---|
-| Tela inicial + Iniciar jogo | *(parte de telas)* |
-| Créditos, Comandos, Configurações (voltam à inicial) | *(parte de telas)* |
-| Vitória e Derrota (voltam à inicial) | *(parte de telas)* |
-| Áudio: canais Master, Música, SFX | *(parte de sistemas)* |
+| Tela inicial + Iniciar jogo | `cenas/telas/inicial.tscn` (primeira cena, com AnimationPlayer no título) → `cenas/arena.tscn` |
+| Créditos, Comandos, Configurações (voltam à inicial) | `cenas/telas/creditos.tscn`, `comandos.tscn` e `configuracoes.tscn` (botão Voltar ou Esc) |
+| Vitória e Derrota (voltam à inicial) | `cenas/telas/vitoria.tscn` e `derrota.tscn`, abertas por `scripts/jogo.gd` (`terminar`) |
+| Áudio: canais Master, Música, SFX | `default_bus_layout.tres` + `scripts/jogo.gd` (`aplicar_configuracoes`), ajustados na tela de configurações |
 | **3+ animações (AnimatedSprite2D)** | `arte/quadros/*.tres`: coveiro **parado** e **andar**, zumbi e zumbi gigante **andar**, morcego **voar**, Ceifador **flutuar**. O jogador troca entre parado/andar em `jogador.gd` (`_animar`) |
 | **Colisão em camadas diferentes** | 1 mundo · 2 jogador · 3 inimigo · 4 ataque_jogador · 5 ataque_inimigo · 6 coletável (Projeto → Configurações → Nomes de camadas 2D Physics) |
-| Shader (optativo) | *(parte de sistemas)* |
+| Shader (optativo) | `shaders/nevoa.gdshader`: névoa e vinheta na arena |
 | Trilha + SFX | `audio/`: música e 15 efeitos (tiro, acerto, dash, XP, nível, dano...) |
 | Perder ou vencer | Perde quando os corações acabam (`jogador.gd` → `_morrer`). Vence ao derrotar o Ceifador, que aparece aos 5:00 (`ceifador.gd` → `morrer`) |
 

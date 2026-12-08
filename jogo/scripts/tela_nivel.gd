@@ -28,7 +28,6 @@ func enfileirar() -> void:
 func _abrir() -> void:
 	get_tree().paused = true
 	show()
-	Jogo.tocar(preload("res://audio/nivel.wav"), 0.0, 0.0)
 	_opcoes = _sortear(3)
 	for i in cartas.get_child_count():
 		var carta: Button = cartas.get_child(i)

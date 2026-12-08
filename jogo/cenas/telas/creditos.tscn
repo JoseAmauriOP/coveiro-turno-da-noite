@@ -290,7 +290,7 @@ text = "ÁUDIO"
 layout_mode = 2
 theme_override_font_sizes/font_size = 9
 theme_override_colors/font_color = Color(0.85, 0.83, 0.9, 1)
-text = "Músicas e efeitos sonoros gerados por código pela equipe."
+text = "Sons CC0 do OpenGameArt.org. Música: Tozan e nene. Efeitos: rubberduck, artisticdude, Bashar3A, qubodup, fvcalderan e 0new4y."
 autowrap_mode = 3
 
 [node name="Motor" type="PanelContainer" parent="Caixa/Cartoes"]

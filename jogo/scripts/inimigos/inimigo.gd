@@ -90,7 +90,6 @@ func morrer() -> void:
 	hurtbox.set_deferred("monitoring", false)
 	$Colisao.set_deferred("disabled", true)
 	Jogo.particulas(global_position + Vector2(0, -8), cor_sangue, 10)
-	Jogo.tocar(preload("res://audio/morte.wav"), -6.0, 0.2)
 	_soltar_itens()
 	var tw := create_tween().set_parallel()
 	tw.tween_property(sprite, "scale", Vector2(1.5, 0.1), 0.15)

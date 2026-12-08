@@ -21,7 +21,6 @@ func _ready() -> void:
 	super._ready()
 	Jogo.chefe_apareceu.emit(self)
 	Jogo.tremer.emit(8.0)
-	Jogo.tocar(preload("res://audio/rugido.wav"), 2.0, 0.0)
 
 
 func _velocidade_desejada(delta: float) -> Vector2:
@@ -66,10 +65,8 @@ func _escolher_ataque() -> void:
 		Estado.AVISO_INVESTIDA:
 			_timer = 0.55 if _furioso else 0.8
 			linha_aviso.visible = true
-			Jogo.tocar(preload("res://audio/aviso.wav"), -2.0, 0.0)
 		Estado.AVISO_RAJADA:
 			_timer = 0.7
-			Jogo.tocar(preload("res://audio/aviso.wav"), -2.0, 0.0, 0.7)
 		Estado.INVOCAR:
 			_invocar()
 			_voltar_a_perseguir()
@@ -96,7 +93,6 @@ func _invocar() -> void:
 		var l: Node2D = cena_lacaio.instantiate()
 		l.global_position = global_position + Vector2.from_angle(TAU * i / 6.0) * 50.0
 		get_parent().add_child(l)
-	Jogo.tocar(preload("res://audio/rugido.wav"), -4.0, 0.0, 1.4)
 
 
 func receber_dano(dano: float, origem: HitBox) -> void:

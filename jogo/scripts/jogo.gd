@@ -29,9 +29,13 @@ var recorde_abates: int = 0
 var recorde_novo: bool = false
 var _terminando: bool = false
 var _sons_tocando: Dictionary = {}
-var _tom_xp: float = 1.0
-var _ultimo_xp: float = 0.0
 var _musica: AudioStreamPlayer
+var _tween_musica: Tween
+
+## Músicas em OGG com loop ligado na importação (arquivo .import).
+const MUSICA_NORMAL := preload("res://audio/musica.ogg")
+const MUSICA_CHEFE := preload("res://audio/chefe.ogg")
+const VOLUME_MUSICA := -8.0
 
 
 func _ready() -> void:
@@ -44,14 +48,31 @@ func _ready() -> void:
 
 
 ## Trilha sonora: fica no autoload para não reiniciar quando a cena muda.
+## Quando o Ceifador aparece, troca para a música do chefe.
 func _tocar_musica() -> void:
 	_musica = AudioStreamPlayer.new()
-	_musica.stream = load("res://audio/musica.wav")
 	_musica.bus = "Musica"
-	_musica.volume_db = -8.0
+	_musica.volume_db = VOLUME_MUSICA
 	add_child(_musica)
+	_musica.stream = MUSICA_NORMAL
 	_musica.play()
-	_musica.finished.connect(_musica.play)  # quando acaba, começa de novo
+	chefe_apareceu.connect(func(_chefe): trocar_musica(MUSICA_CHEFE))
+
+
+## Troca a música com fade: a atual abaixa, a nova começa e sobe.
+## O tween ignora o time_scale para não travar durante o hitstop.
+func trocar_musica(nova: AudioStream, segundos: float = 1.0) -> void:
+	if _musica.stream == nova and _musica.playing:
+		return
+	if _tween_musica:
+		_tween_musica.kill()
+	_tween_musica = create_tween().set_ignore_time_scale(true)
+	_tween_musica.tween_property(_musica, "volume_db", -40.0, segundos / 2)
+	_tween_musica.tween_callback(func():
+		_musica.stream = nova
+		if nova:
+			_musica.play())
+	_tween_musica.tween_property(_musica, "volume_db", VOLUME_MUSICA, segundos / 2)
 
 
 ## Lê o que o jogador salvou. Sem arquivo (primeira vez), ficam os valores padrão.
@@ -104,6 +125,7 @@ func nova_partida() -> void:
 	_terminando = false
 	Engine.time_scale = 1.0
 	get_tree().paused = false
+	trocar_musica(MUSICA_NORMAL)  # se saiu no meio da luta com o chefe
 
 
 ## "Relógio do diretor": na partida curta ele corre mais rápido, então
@@ -128,8 +150,10 @@ func terminar(vitoria: bool) -> void:
 		var cfg := ConfigFile.new()
 		cfg.set_value("recorde", "abates", abates)
 		cfg.save(ARQUIVO_RECORDE)
+	trocar_musica(null, 0.6)  # silencia a trilha para o jingle de fim aparecer
 	tocar(load("res://audio/vitoria.wav" if vitoria else "res://audio/derrota.wav"), 0.0, 0.0)
 	await get_tree().create_timer(2.0, true, false, true).timeout
+	trocar_musica(MUSICA_NORMAL, 2.0)
 	Engine.time_scale = 1.0
 	# Se a tela de nível (ou a pausa) abriu nesses 2 segundos, o jogo ficaria
 	# pausado e os botões da tela de fim não responderiam.
@@ -170,14 +194,6 @@ func tocar(som: AudioStream, volume_db: float = 0.0, variacao_tom: float = 0.1, 
 	p.finished.connect(func():
 		_sons_tocando[chave] -= 1
 		p.queue_free())
-
-
-## Som de XP sobe de tom quando você coleta várias em sequência.
-func tocar_xp() -> void:
-	var agora := Time.get_ticks_msec() / 1000.0
-	_tom_xp = minf(_tom_xp + 0.05, 2.0) if agora - _ultimo_xp < 0.4 else 1.0
-	_ultimo_xp = agora
-	tocar(load("res://audio/xp.wav"), -6.0, 0.0, _tom_xp)
 
 
 ## Congela o jogo por uma fração de segundo: dá "peso" ao impacto.

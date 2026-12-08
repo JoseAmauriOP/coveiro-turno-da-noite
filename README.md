@@ -35,7 +35,7 @@ Cada um apresenta e explica a sua parte.
 | **3+ animações (AnimatedSprite2D)** | `arte/quadros/*.tres`: coveiro **parado** e **andar**, zumbi e zumbi gigante **andar**, morcego **voar**, Ceifador **flutuar**. O jogador troca entre parado/andar em `jogador.gd` (`_animar`) |
 | **Colisão em camadas diferentes** | 1 mundo · 2 jogador · 3 inimigo · 4 ataque_jogador · 5 ataque_inimigo · 6 coletável (Projeto → Configurações → Nomes de camadas 2D Physics) |
 | Shader (optativo) | `shaders/nevoa.gdshader`: névoa e vinheta na arena |
-| Trilha + SFX | `audio/`: música e 15 efeitos (tiro, acerto, dash, XP, nível, dano...) |
+| Trilha + SFX | `audio/`: música da partida, música do Ceifador (troca com fade em `jogo.gd` → `trocar_musica`), som de vento na arena (`arena.gd`) e 8 efeitos (sal, arremesso e vidro da água benta, acerto, dano, dash, botões, vitória e derrota). Fontes na seção "Créditos de áudio" |
 | Perder ou vencer | Perde quando os corações acabam (`jogador.gd` → `_morrer`). Vence ao derrotar o Ceifador, que aparece aos 5:00 (`ceifador.gd` → `morrer`) |
 
 ## Como a jogabilidade funciona
@@ -46,3 +46,18 @@ Cada um apresenta e explica a sua parte.
 - **HitBox/HurtBox** (`scripts/componentes/`): componentes reutilizáveis. Projéteis, velas, poças e o corpo dos inimigos são HitBox; quem recebe dano tem HurtBox.
 - **Melhorias orientadas a dados:** cada melhoria é um `Resource` em `dados/melhorias/*.tres`.
 - **Game feel:** hitstop, tremor de tela, flash ao levar dano, números de dano, partículas e rastro do dash.
+
+## Créditos de áudio
+Todos os sons são CC0 (domínio público), baixados do OpenGameArt.org, cortados e com o volume ajustado pela equipe.
+
+| Som no jogo | Arquivo | Obra original | Autor |
+|---|---|---|---|
+| Música da partida | `audio/musica.ogg` | Grave Creepy 1 | Tozan |
+| Música do Ceifador | `audio/chefe.ogg` | Boss Battle #2 (V1) | nene |
+| Vento na arena | `audio/ambiente.ogg` | Mild Wind Background Noise | Bashar3A |
+| Sal, arremesso, dash | `audio/tiro.wav`, `arremesso.wav`, `dash.wav` | Swishes Sound Pack | artisticdude |
+| Vidro, acerto | `audio/vidro.wav`, `acerto.wav` | 75 CC0 breaking / falling / hit sfx | rubberduck |
+| Dano no jogador | `audio/dano.wav` | 80 CC0 creature SFX | rubberduck |
+| Botões | `audio/escolha.wav` | Button Click Sound Effect | qubodup |
+| Vitória | `audio/vitoria.wav` | Classic fanfare lick | fvcalderan |
+| Derrota | `audio/derrota.wav` | Game Over Trumpet SFX | 0new4y |

@@ -47,8 +47,6 @@ func _physics_process(delta: float) -> void:
 func _coletar() -> void:
 	if coracao:
 		_alvo.curar(1)
-		Jogo.tocar(preload("res://audio/cura.wav"), -4.0, 0.0)
 	else:
 		_alvo.ganhar_xp(valor)
-		Jogo.tocar_xp()
 	queue_free()

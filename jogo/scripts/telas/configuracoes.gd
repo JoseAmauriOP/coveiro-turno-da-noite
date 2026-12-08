@@ -25,7 +25,7 @@ func _mudar_volume(valor: float, canal: String) -> void:
 	Jogo.aplicar_configuracoes()
 	_mostrar_porcentagem(canal)
 	if canal == "SFX":
-		Jogo.tocar(load("res://audio/xp.wav"))  # amostra do volume dos efeitos
+		Jogo.tocar(load("res://audio/escolha.wav"))  # amostra do volume dos efeitos
 
 
 func _mudar_tela_cheia(ligada: bool) -> void:

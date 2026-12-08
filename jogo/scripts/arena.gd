@@ -18,7 +18,19 @@ func _ready() -> void:
 	hud.atualizar_xp(0, jogador.xp_necessario(), 1)
 	tela_nivel.jogador = jogador
 	_limitar_camera()
+	_tocar_ambiente()
 	Jogo.mensagem.emit("Sobreviva até o Ceifador aparecer. WASD anda, ESPAÇO dá dash.")
+
+
+## Som de fundo do cemitério (vento), por baixo da música.
+## Fica na arena, então some sozinho quando a partida acaba.
+func _tocar_ambiente() -> void:
+	var ambiente := AudioStreamPlayer.new()
+	ambiente.stream = preload("res://audio/ambiente.ogg")
+	ambiente.bus = "SFX"
+	ambiente.volume_db = -10.0
+	add_child(ambiente)
+	ambiente.play()
 
 
 func _process(delta: float) -> void:

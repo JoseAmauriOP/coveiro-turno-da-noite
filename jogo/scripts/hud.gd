@@ -26,6 +26,7 @@ func _ready() -> void:
 	$Pausa/Caixa/Continuar.pressed.connect(_alternar_pausa)
 	$Pausa/Caixa/Menu.pressed.connect(func():
 		get_tree().paused = false
+		Jogo.trocar_musica(Jogo.MUSICA_NORMAL)  # se saiu no meio da luta com o chefe
 		get_tree().change_scene_to_file("res://cenas/telas/inicial.tscn"))
 
 
